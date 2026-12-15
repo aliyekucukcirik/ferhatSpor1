@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ferhat Spor | Transfermarkt &amp; CRS Futbol Analiz Platformu</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/enhancements.css">
+</head>
+<body class="fs-sayfa-govde">
+
+  <!-- Yükleme Ekranı (Preloader) -->
+  <div class="fs-yukleme-ekrani" id="fsYuklemeEkrani" aria-hidden="true">
+    <div class="fs-yukleme-ic">
+      <div class="fs-yukleme-arma-kutu">
+        <img src="assets/img/logo-ferhatspor.png" alt="Ferhat Spor Yükleniyor">
+      </div>
+      <div class="fs-yukleme-yazi">FERHAT<span>SPOR</span></div>
+      <div class="fs-yukleme-bar"></div>
+    </div>
+  </div>
+
+  <!-- Üst Kaydırma İlerleme Çubuğu -->
+  <div class="fs-kaydirma-cubugu" id="fsKaydirmaCubugu" aria-hidden="true"></div>
+
+  <!-- Site İçeriğine Özel Taktik Futbol Nişangah İmleci -->
+  <div class="fs-ozel-imlec" id="fsOzelImlec" aria-hidden="true">
+    <div class="fs-imlec-nisangah" id="fsImlecNisangah">
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="24" r="20" stroke="#ee1e46" stroke-width="1.5" stroke-dasharray="5 4" stroke-opacity="0.85"/>
+        <path d="M24 2V8M24 40V46M2 24H8M40 24H46" stroke="#36b9cc" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="fs-imlec-top-merkez" id="fsImlecMerkez">
+      <i class="fa-solid fa-futbol"></i>
+    </div>
+  </div>
+
+  <!-- Üst Menü (Navbar) -->
+  <header class="fs-ust-menu" id="fsUstMenu">
+    <div class="container">
+      <div class="fs-menu-ic">
+        <a href="#anasayfa" class="fs-marka-logo">
+          <img src="assets/img/logo-ferhatspor.png" alt="Ferhat Spor Logosu" class="fs-marka-resim">
+          FERHAT<span>SPOR</span>
+        </a>
+
+        <nav class="fs-navigasyon d-none d-lg-flex" aria-label="Ana Menü">
+          <a href="#anasayfa" class="fs-nav-link fs-aktif">Ana Sayfa</a>
+          <a href="#analiz-paneli" class="fs-nav-link">CRS Analiz</a>
+          <a href="#oyuncu-vitrin" class="fs-nav-link">Scout Vitrini</a>
+          <a href="#oyuncu-raporlari" class="fs-nav-link">Raporlar</a>
+          <a href="#lig-tablosu" class="fs-nav-link">Lig Verileri</a>
+          <a href="mac-arsivi.html" class="fs-nav-link">Maç Arşivi</a>
+          <a href="magaza.html" class="fs-nav-link">Mağaza</a>
+        </nav>
+
+        <div class="fs-menu-sag">
+          <form class="d-none d-md-flex fs-arama-sarmal" id="fsUstAramaForm" role="search" autocomplete="off">
+            <div class="fs-arama-grup">
+              <input
+                type="search"
+                id="fsUstAramaInput"
+                class="fs-arama-input"
+                placeholder="Maç, oyuncu, ürün ara..."
+                aria-label="Site içi arama"
+              >
+              <button class="fs-arama-btn" type="submit" aria-label="Ara">
+                <i class="fa-solid fa-magnifying-glass"></i>
+              </button>
+            </div>
+            <div class="fs-arama-sonuc-kutu" id="fsAramaSonucKutu" aria-live="polite"></div>
+          </form>
+
+          <a href="giris.html" class="fs-sepet-buton" id="fsUstSepetLink" aria-label="Sepetim">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="fs-sepet-sayac" id="fsSepetSayac">0</span>
+          </a>
+
+          <div class="fs-auth-butonlar" id="fsMisafirAlan">
+            <a href="giris.html" class="fs-giris-link-btn">Giriş Yap</a>
+            <a href="kayit.html" class="fs-kayit-link-btn">Kayıt Ol</a>
+          </div>
+
+          <a href="hesabim.html" class="fs-kullanici-btn d-none" id="fsProfilAlan">
+            <span class="fs-ust-avatar-ikon"><i class="fa-solid fa-user"></i></span>
+            <span id="fsUstKullaniciAd">Profilim</span>
+          </a>
+
+          <button class="fs-mobil-menu-btn d-lg-none" id="fsMobilBtn" aria-label="Menüyü Aç">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobil açılır menü -->
+      <div class="fs-mobil-menu d-lg-none" id="fsMobilMenu">
+        <form class="mb-2" role="search" id="fsMobilAramaForm">
+          <div class="fs-arama-grup w-100">
+            <input
+              type="search"
+              class="fs-arama-input w-100"
+              placeholder="Site içinde ara..."
+              aria-label="Mobil site içi arama"
+            >
+            <button class="fs-arama-btn" type="submit" aria-label="Ara">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+          </div>
+        </form>
+
+        <a href="#anasayfa" class="fs-mobil-link">Ana Sayfa</a>
+        <a href="#analiz-paneli" class="fs-mobil-link">CRS Analiz Paneli</a>
+        <a href="#oyuncu-vitrin" class="fs-mobil-link">Scout Oyuncu Vitrini</a>
+        <a href="#oyuncu-raporlari" class="fs-mobil-link">Oyuncu Raporları</a>
+        <a href="#lig-tablosu" class="fs-mobil-link">Maç &amp; Lig Verileri</a>
+        <a href="mac-arsivi.html" class="fs-mobil-link">Maç Arşivi</a>
+        <a href="magaza.html" class="fs-mobil-link">Takım Mağazası</a>
+        <a href="giris.html" class="fs-mobil-link" id="fsMobilGirisLink">Giriş Yap</a>
+        <a href="kayit.html" class="fs-mobil-link" id="fsMobilKayitLink">Kayıt Ol</a>
+        <a href="hesabim.html" class="fs-mobil-link d-none" id="fsMobilProfilLink">Profilim &amp; Sepetim</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero (Giriş Karşılama) Bölümü — Tam Ekran Odaklı & Sade Kompozisyon -->
+  <section class="fs-giris-alani" id="anasayfa">
+    <div class="fs-giris-bg" style="background-image: url('assets/img/hero-stadyum.jpg');"></div>
+    <div class="fs-giris-karartma"></div>
+    <div class="fs-giris-izgara"></div>
+
+    <div class="container position-relative">
+      <div class="row align-items-center">
+        <!-- Sağ Ana Hero İçeriği (Sol Taraf Stadyum Sahnesi Tamamen Açık) -->
+        <div class="col-lg-7 ms-auto">
+          <span class="fs-giris-etiket fs-giris-icerik-anim" style="--fs-giris-gecikme: 0.05s;">
+            <span class="fs-canli-nokta"></span> TRANSFERMARKT &amp; CRS TABANLI FUTBOL PLATFORMU
+          </span>
+
+          <h1 class="fs-giris-baslik fs-giris-icerik-anim" style="--fs-giris-gecikme: 0.14s;">
+            Futbolda <span class="fs-giris-vurgu">Veri Zekası</span>, Sahada <span class="fs-giris-vurgu">Maksimum Performans</span>
+          </h1>
+
+          <p class="fs-giris-aciklama fs-giris-icerik-anim" style="--fs-giris-gecikme: 0.22s;">
+            Ferhat Spor; kulüplere özel xG maç analizleri, detaylı futbolcu scout raporları
+            ve FIFA standartlarında profesyonel takım ekipmanlarını tek merkezde birleştirir.
+          </p>
+
+          <!-- Canlı Analiz Maçı Geri Sayımı -->
+          <div class="fs-giris-sayac-satir fs-giris-icerik-anim" style="--fs-giris-gecikme: 0.3s;" aria-label="Sıradaki canlı analiz maçına kalan süre">
+            <div class="fs-giris-sayac-kutu">
+              <span class="fs-sayac-deger" id="fsSayacGun">03</span>
+              <span class="fs-sayac-etiket">Gün</span>
+            </div>
+            <div class="fs-giris-sayac-kutu">
+              <span class="fs-sayac-deger" id="fsSayacSaat">14</span>
+              <span class="fs-sayac-etiket">Saat</span>
+            </div>
+            <div class="fs-giris-sayac-kutu">
+              <span class="fs-sayac-deger" id="fsSayacDakika">28</span>
+              <span class="fs-sayac-etiket">Dakika</span>
+            </div>
+            <div class="fs-giris-sayac-kutu">
+              <span class="fs-sayac-deger" id="fsSayacSaniye">45</span>
+              <span class="fs-sayac-etiket">Saniye</span>
+            </div>
+          </div>
+
+          <div class="fs-giris-butonlar fs-giris-icerik-anim" style="--fs-giris-gecikme: 0.38s;">
+            <a href="#analiz-paneli" class="fs-btn-ana">
+              <i class="fa-solid fa-chart-pie"></i> Rapor &amp; CRS Paneli
+            </a>
+            <a href="#ekipman-magaza" class="fs-btn-ikincil">
+              <i class="fa-solid fa-bag-shopping"></i> Takım Mağazasına Git
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Son Maç Skoru & Gol/Asist Özeti Kutusu -->
+  <section class="fs-mac-skor-bolumu">
+    <div class="container">
+      <div class="fs-mac-skor-kutu fs-gorunum-animasyon">
+        <div class="fs-mac-skor-ust">
+          <span class="fs-skor-rozet">3 - 1</span>
+
+          <div class="fs-takim-blok fs-takim-sol">
+            <div class="fs-takim-arma">
+              <img src="assets/img/logo-anadolugucu.png" alt="Anadolu Gücü Logosu">
+            </div>
+            <h3>ANADOLU GÜCÜ <span>(Galibiyet)</span></h3>
+            <ul class="fs-oyuncu-olaylar">
+              <li>Kerem Yılmaz (14' - xG: 0.72)</li>
+              <li>Emre Kaya (42' - xG: 0.45)</li>
+              <li>Barış Demir (78' - Asist: Arda)</li>
+            </ul>
+          </div>
+
+          <div class="fs-takim-blok fs-takim-sag">
+            <div class="fs-takim-arma fs-arma-ikinci">
+              <img src="assets/img/logo-karadenizsk.png" alt="Karadeniz SK Logosu">
+            </div>
+            <h3>KARADENİZ SK <span>(Mağlubiyet)</span></h3>
+            <ul class="fs-oyuncu-olaylar">
+              <li>Mert Aydın (61' - Penaltı)</li>
+              <li>Topa Sahip Olma: %43</li>
+              <li>İsabetli Şut: 4 / 11</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="fs-skor-stadyum-alt">
+          <div class="fs-skor-konum-sol">
+            <i class="fa-solid fa-location-dot"></i>
+            <div>
+              <strong>Eryaman Stadyumu</strong>
+              <span>Tunahan Mah. Dumlupınar 30 Ağustos Cad. Etimesgut / Ankara &bull; 21 Kasım 2026</span>
+            </div>
+          </div>
+          <div class="fs-skor-aksiyon-grup">
+            <button
+              type="button"
+              class="fs-mac-analiz-toggle-btn"
+              id="fsMacAnalizToggleBtn"
+              aria-expanded="false"
+              aria-controls="fsMacDetayCekmece"
+            >
+              <i class="fa-solid fa-chart-bar"></i>
+              <span>Maç İstatistikleri &amp; Dakika Özeti</span>
+              <i class="fa-solid fa-chevron-down fs-ok-ikon"></i>
+            </button>
+            <button
+              type="button"
+              class="fs-konum-detay-btn"
+              data-stadyum-ac="eryaman"
+            >
+              <i class="fa-solid fa-map-location-dot me-1"></i> Harita &amp; Saha Detayları
+            </button>
+          </div>
+        </div>
+
+        <!-- Açılır Karşılaştırmalı Maç İstatistikleri & Dakika Zaman Çizelgesi -->
+        <div class="fs-mac-detay-cekmece" id="fsMacDetayCekmece">
+          <div class="fs-mac-detay-ic">
+            <div class="fs-mac-timeline" aria-label="Maç Dakika Olayları">
+              <div class="fs-timeline-olay">
+                <span class="fs-timeline-dakika">14'</span>
+                <i class="fa-solid fa-futbol text-success"></i>
+                <span>Kerem Yılmaz (1-0)</span>
+              </div>
+              <div class="fs-timeline-olay">
+                <span class="fs-timeline-dakika">42'</span>
+                <i class="fa-solid fa-futbol text-success"></i>
+                <span>Emre Kaya (2-0)</span>
+              </div>
+              <div class="fs-timeline-olay fs-deplasman">
+                <span class="fs-timeline-dakika">61'</span>
+                <i class="fa-solid fa-futbol text-info"></i>
+                <span>Mert Aydın P. (2-1)</span>
+              </div>
+              <div class="fs-timeline-olay">
+                <span class="fs-timeline-dakika">78'</span>
+                <i class="fa-solid fa-futbol text-success"></i>
+                <span>Barış Demir (3-1)</span>
+              </div>
+            </div>
+
+            <div class="row g-4">
+              <div class="col-md-6">
+                <div class="fs-karsilastirma-bar-satir">
+                  <div class="fs-karsilastirma-ust">
+                    <span class="fs-ev-deger">%57</span>
+                    <span>Topla Oynama Oranı</span>
+                    <span class="fs-dep-deger">%43</span>
+                  </div>
+                  <div class="fs-cift-bar-iz">
+                    <div class="fs-cift-bar-ev" style="width: 57%;"></div>
+                    <div class="fs-cift-bar-dep" style="width: 43%;"></div>
+                  </div>
+                </div>
+                <div class="fs-karsilastirma-bar-satir">
+                  <div class="fs-karsilastirma-ust">
+                    <span class="fs-ev-deger">2.48</span>
+                    <span>Beklenen Gol (xG)</span>
+                    <span class="fs-dep-deger">1.12</span>
+                  </div>
+                  <div class="fs-cift-bar-iz">
+                    <div class="fs-cift-bar-ev" style="width: 69%;"></div>
+                    <div class="fs-cift-bar-dep" style="width: 31%;"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="fs-karsilastirma-bar-satir">
+                  <div class="fs-karsilastirma-ust">
+                    <span class="fs-ev-deger">8 / 16</span>
+                    <span>İsabetli / Toplam Şut</span>
+                    <span class="fs-dep-deger">4 / 11</span>
+                  </div>
+                  <div class="fs-cift-bar-iz">
+                    <div class="fs-cift-bar-ev" style="width: 67%;"></div>
+                    <div class="fs-cift-bar-dep" style="width: 33%;"></div>
+                  </div>
+                </div>
+                <div class="fs-karsilastirma-bar-satir">
+                  <div class="fs-karsilastirma-ust">
+                    <span class="fs-ev-deger">%84</span>
+                    <span>3. Bölge Dikine Pas Başarısı</span>
+                    <span class="fs-dep-deger">%71</span>
+                  </div>
+                  <div class="fs-cift-bar-iz">
+                    <div class="fs-cift-bar-ev" style="width: 54%;"></div>
+                    <div class="fs-cift-bar-dep" style="width: 46%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Çalışan Kulüpler & Akademiler Kayan Logo Şeridi -->
+  <section class="fs-kulup-serit-bolum" aria-label="Partner Kulüpler">
+    <div class="container">
+      <div class="fs-serit-baslik">CRS &amp; SCOUT ALTYAPIMIZI KULLANAN KULÜPLER</div>
+    </div>
+    <div class="fs-marquee-cerceve">
+      <div class="fs-marquee-iz">
+        <div class="fs-kulup-rozet-kart"><img src="assets/img/logo-ferhatspor.png" alt="Ferhat Spor Akademi"><span>Ferhat Spor Akademi</span></div>
+        <div class="fs-kulup-rozet-kart"><img src="assets/img/logo-anadolugucu.png" alt="Anadolu Gücü"><span>Anadolu Gücü SK</span></div>
+        <div class="fs-kulup-rozet-kart"><img src="assets/img/logo-baskentsk.png" alt="Başkent SK"><span>Başkent SK</span></div>
+        <div class="fs-kulup-rozet-kart"><img src="assets/img/logo-marmarafk.png" alt="Marmara FK"><span>Marmara FK</span></div>
+        <div class="fs-kulup-rozet-kart"><img src="assets/img/logo-egeyıldızısk.png" alt="Ege Yıldızı"><span>Ege Yıldızı SK</span></div>
+        <div class="fs-kulup-rozet-kart"><img src="assets/img/logo-karadenizsk.png" alt="Karadeniz SK"><span>Karadeniz SK</span></div>
+        <div class="fs-kulup-rozet-kart"><img src="assets/img/logo-akdenizbirligi.png" alt="Akdeniz Birliği"><span>Akdeniz Birliği</span></div>
+        <div class="fs-kulup-rozet-kart"><img src="assets/img/logo-trakyaspor.png" alt="Trakya Spor"><span>Trakya Spor</span></div>
+        <!-- Kesintisiz döngü için yinelenen blok -->
+        <div class="fs-kulup-rozet-kart" aria-hidden="true"><img src="assets/img/logo-ferhatspor.png" alt=""><span>Ferhat Spor Akademi</span></div>
+        <div class="fs-kulup-rozet-kart" aria-hidden="true"><img src="assets/img/logo-anadolugucu.png" alt=""><span>Anadolu Gücü SK</span></div>
+        <div class="fs-kulup-rozet-kart" aria-hidden="true"><img src="assets/img/logo-baskentsk.png" alt=""><span>Başkent SK</span></div>
+        <div class="fs-kulup-rozet-kart" aria-hidden="true"><img src="assets/img/logo-marmarafk.png" alt=""><span>Marmara FK</span></div>
+        <div class="fs-kulup-rozet-kart" aria-hidden="true"><img src="assets/img/logo-egeyıldızısk.png" alt=""><span>Ege Yıldızı SK</span></div>
+        <div class="fs-kulup-rozet-kart" aria-hidden="true"><img src="assets/img/logo-karadenizsk.png" alt=""><span>Karadeniz SK</span></div>
+        <div class="fs-kulup-rozet-kart" aria-hidden="true"><img src="assets/img/logo-akdenizbirligi.png" alt=""><span>Akdeniz Birliği</span></div>
+        <div class="fs-kulup-rozet-kart" aria-hidden="true"><img src="assets/img/logo-trakyaspor.png" alt=""><span>Trakya Spor</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CRS & Analiz Yönetim Özeti Paneli — Koyu Siber Bento & Gerçek 3D İzometrik Saha -->
+  <section class="fs-panel-bolum fs-bento-sahne-bolum" id="analiz-paneli">
+    <div class="fs-bento-arka-izgara" aria-hidden="true"></div>
+    <div class="container position-relative">
+      <div class="fs-bolum-baslik-satir fs-gorunum-animasyon">
+        <div>
+          <span class="fs-giris-etiket mb-2"><span class="fs-canli-nokta"></span> 3D TELEMETRİ &amp; BENTO KOMUTA MERKEZİ</span>
+          <h2 class="fs-bolum-baslik">Kulüp &amp; <span class="fs-neon-vurgu-metin">CRS Analiz Özeti</span></h2>
+          <p class="fs-bolum-alt">3D saha simülasyonu, 10Hz GPS oyuncu verileri ve canlı kulüp tedarik akışı tek Bento sahnede</p>
+        </div>
+        <button type="button" class="fs-bento-ust-aksiyon" id="fsOrnekRaporAcBtn">
+          <i class="fa-solid fa-cube text-info"></i>
+          <span>Örnek CRS Raporu Önizle &amp; İndir</span>
+        </button>
+      </div>
+
+      <!-- 4'lü 3D Holografik Bento KPI Kartları (Vanilla-Tilt + Sparkline) -->
+      <div class="fs-3d-kpi-izgara fs-gorunum-animasyon">
+        <div class="fs-3d-kpi-kart" style="--kpi-renk: #3b82f6; --kpi-parlama: rgba(59, 130, 246, 0.28);">
+          <div class="fs-3d-kpi-ust">
+            <div class="fs-3d-kpi-ikon-kutu"><i class="fa-solid fa-chart-line"></i></div>
+            <span class="fs-3d-kpi-trend"><i class="fa-solid fa-arrow-trend-up me-1"></i>+%18 Bu Ay</span>
+          </div>
+          <div class="fs-3d-kpi-deger" data-sayac-hedef="142" data-sayac-ek=" Maç">142 Maç</div>
+          <div class="fs-3d-kpi-etiket">AYLIK 3D xG MAÇ ANALİZİ</div>
+          <div class="fs-kpi-spark-cubuklar" aria-hidden="true">
+            <span style="height: 42%;"></span><span style="height: 58%;"></span><span style="height: 52%;"></span>
+            <span style="height: 76%;"></span><span style="height: 85%;"></span><span style="height: 100%;"></span>
+          </div>
+        </div>
+
+        <div class="fs-3d-kpi-kart" style="--kpi-renk: #10b981; --kpi-parlama: rgba(16, 185, 129, 0.28);">
+          <div class="fs-3d-kpi-ust">
+            <div class="fs-3d-kpi-ikon-kutu"><i class="fa-solid fa-user-astronaut"></i></div>
+            <span class="fs-3d-kpi-trend"><i class="fa-solid fa-bolt me-1"></i>+%24 Veri</span>
+          </div>
+          <div class="fs-3d-kpi-deger" data-sayac-hedef="380" data-sayac-ek=" Rapor">380 Rapor</div>
+          <div class="fs-3d-kpi-etiket">SCOUT &amp; RADAR OYUNCU DOSYASI</div>
+          <div class="fs-kpi-spark-cubuklar" aria-hidden="true">
+            <span style="height: 35%;"></span><span style="height: 60%;"></span><span style="height: 68%;"></span>
+            <span style="height: 74%;"></span><span style="height: 90%;"></span><span style="height: 96%;"></span>
+          </div>
+        </div>
+
+        <div class="fs-3d-kpi-kart" style="--kpi-renk: #22d3ee; --kpi-parlama: rgba(34, 211, 238, 0.28);">
+          <div class="fs-3d-kpi-ust">
+            <div class="fs-3d-kpi-ikon-kutu"><i class="fa-solid fa-satellite-dish"></i></div>
+            <span class="fs-3d-kpi-trend">10Hz Canlı</span>
+          </div>
+          <div class="fs-3d-kpi-deger" data-sayac-hedef="85" data-sayac-on="%">%85</div>
+          <div class="fs-3d-kpi-etiket">CRS KULÜP SEVKİYAT TAMAMLANMA</div>
+          <div class="fs-neon-ilerleme-iz mt-2">
+            <div class="fs-neon-ilerleme-dolgu fs-dolgu-turkuaz" data-hedef-genislik="85%" style="width: 85%;"></div>
+          </div>
+        </div>
+
+        <div class="fs-3d-kpi-kart" style="--kpi-renk: #ff2a55; --kpi-parlama: rgba(255, 42, 85, 0.28);">
+          <div class="fs-3d-kpi-ust">
+            <div class="fs-3d-kpi-ikon-kutu"><i class="fa-solid fa-headset"></i></div>
+            <span class="fs-3d-kpi-trend" style="background: rgba(255,42,85,0.16); color: #fda4af; border-color: rgba(255,42,85,0.35);">Aktif Kuyruk</span>
+          </div>
+          <div class="fs-3d-kpi-deger" data-sayac-hedef="18" data-sayac-ek=" Kulüp">18 Kulüp</div>
+          <div class="fs-3d-kpi-etiket">ONBOARDING &amp; EKİPMAN TALEBİ</div>
+          <div class="fs-kpi-spark-cubuklar" aria-hidden="true">
+            <span style="height: 65%;"></span><span style="height: 48%;"></span><span style="height: 82%;"></span>
+            <span style="height: 70%;"></span><span style="height: 88%;"></span><span style="height: 76%;"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ana Asimetrik Pinterest Bento Izgarası -->
+      <div class="fs-ana-bento-izgara fs-gorunum-animasyon">
+        <!-- Sol Büyük Bento: Gerçek 3D İzometrik İnteraktif Stadyum & Lazer Pas Ağı -->
+        <div class="fs-bento-kutu fs-bento-saha-hucre">
+          <div class="fs-bento-ust-baslik">
+            <h3 id="fsTaktikPanelBaslik">
+              <i class="fa-solid fa-cubes text-danger"></i>
+              3D İzometrik 4-3-3 Taktik &amp; Lazer Pas Sahnesi
+            </h3>
+            <div class="fs-3d-kontrol-bar">
+              <div class="d-inline-flex gap-1" role="group" aria-label="Diziliş Seçici">
+                <button type="button" class="fs-dizilis-btn fs-aktif" data-dizilis-sec="4-3-3">4-3-3</button>
+                <button type="button" class="fs-dizilis-btn" data-dizilis-sec="4-2-3-1">4-2-3-1</button>
+                <button type="button" class="fs-dizilis-btn" data-dizilis-sec="3-5-2">3-5-2</button>
+              </div>
+              <div class="d-inline-flex gap-1" role="group" aria-label="3D Kamera Açısı">
+                <button type="button" class="fs-kamera-btn fs-aktif" data-kamera-aci="3d" title="Fareyle Dönen 3D İzometrik Açı">3D Sahne</button>
+                <button type="button" class="fs-kamera-btn" data-kamera-aci="yan" title="Yan Taktik Kamera">Yan Açı</button>
+                <button type="button" class="fs-kamera-btn" data-kamera-aci="2d" title="Klasik 2D Kuşbakışı">2D</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3D Perspektif Stadyum Sahnesi -->
+          <div class="fs-3d-stadyum-sahne" id="fs3dStadyumSahne">
+            <div class="fs-3d-saha-tabla" id="fs3dSahaTabla">
+              <div class="fs-3d-saha-cizgiler" aria-hidden="true"></div>
+              <div class="fs-ceza-sol" aria-hidden="true"></div>
+              <div class="fs-ceza-sag" aria-hidden="true"></div>
+              <div class="fs-taktik-isi-katmani" id="fsTaktikIsiKatmani" aria-hidden="true"></div>
+
+              <!-- Dinamik Lazer Pas Ağı SVG -->
+              <svg class="fs-3d-pas-agi-svg" id="fs3dPasAgiSvg" aria-hidden="true"></svg>
+
+              <!-- Sahadan Dik Yükselen 6'lı 3D Oyuncu Hologram Pinleri -->
+              <button type="button" class="fs-3d-oyuncu-pin fs-aktif" style="left: 74%; top: 20%;">
+                <strong>SOL KANAT</strong>
+                <span>%38 Atak</span>
+              </button>
+              <button type="button" class="fs-3d-oyuncu-pin" style="left: 84%; top: 50%;">
+                <strong>SANTRAFOR</strong>
+                <span>1.42 xG</span>
+              </button>
+              <button type="button" class="fs-3d-oyuncu-pin" style="left: 74%; top: 80%;">
+                <strong>SAĞ KANAT</strong>
+                <span>35.1 km/s</span>
+              </button>
+              <button type="button" class="fs-3d-oyuncu-pin" style="left: 48%; top: 30%;">
+                <strong>8 NUMARA</strong>
+                <span>%91 Pas</span>
+              </button>
+              <button type="button" class="fs-3d-oyuncu-pin" style="left: 54%; top: 68%;">
+                <strong>ÖN PRES 10</strong>
+                <span>PPDA 6.4</span>
+              </button>
+              <button type="button" class="fs-3d-oyuncu-pin" style="left: 22%; top: 50%;">
+                <strong>SAVUNMA &amp; GK</strong>
+                <span>0.68 xGA</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Alt Canlı Telemetri HUD Barı -->
+          <div class="fs-3d-hud-alt-bar">
+            <div class="fs-3d-hud-aciklama">
+              <i class="fa-solid fa-crosshairs text-warning"></i>
+              <span id="fsTaktikOzetMetin">Sol Kanat (4-3-3): %38 hücum yoğunluğu • 14 kilit orta • 0.86 xA</span>
+            </div>
+            <div class="fs-3d-hud-metrik">
+              <small>Bölge xG/xA</small>
+              <strong id="fsTaktikMiniXg">0.86 xA</strong>
+            </div>
+            <div class="fs-3d-hud-metrik">
+              <small>Pres Şiddeti</small>
+              <strong id="fsTaktikMiniPpda">7.1 PPDA</strong>
+            </div>
+            <div class="fs-3d-hud-metrik">
+              <small>GPS Pik Tempo</small>
+              <strong id="fsTaktikMiniHiz">33.8 km/s</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sağ Yığın Bento: Canlı GPS Radar Tarayıcı + Neon Likit CRS Süreçleri -->
+        <div class="fs-bento-telemetri-hucre">
+          <div class="fs-gps-canli-kart">
+            <div>
+              <span class="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25 mb-2">
+                <i class="fa-solid fa-wifi me-1"></i> CANLI GPS TELEMETRİ SENKRON
+              </span>
+              <h4 class="text-white fw-bold fs-6 mb-1">Takım Biyometrik &amp; Sensör Akışı</h4>
+              <p class="text-secondary small m-0">
+                Takım Koşusu: <strong class="text-white">114.6 km</strong> &bull;
+                Pik Hız: <strong class="text-info">35.1 km/s</strong> &bull;
+                Sprint: <strong class="text-success">218</strong>
+              </p>
+            </div>
+            <div class="fs-radar-tarayici-halka" aria-hidden="true">
+              <i class="fa-solid fa-location-crosshairs"></i>
+            </div>
+          </div>
+
+          <div class="fs-bento-kutu flex-grow-1">
+            <div class="fs-bento-ust-baslik">
+              <h3><i class="fa-solid fa-layer-group text-info"></i> Aktif Kulüp Rapor &amp; CRS Akışı</h3>
+              <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25">Canlı Akış</span>
+            </div>
+
+            <div class="fs-neon-ilerleme-oge">
+              <div class="fs-neon-ilerleme-ust">
+                <span>Süper Lig Savunma Hattı 3D Blok Analizi</span>
+                <span class="text-danger">%35</span>
+              </div>
+              <div class="fs-neon-ilerleme-iz">
+                <div class="fs-neon-ilerleme-dolgu fs-dolgu-kirmizi" data-hedef-genislik="35%" style="width: 35%;"></div>
+              </div>
+            </div>
+
+            <div class="fs-neon-ilerleme-oge">
+              <div class="fs-neon-ilerleme-ust">
+                <span>U19 Genç Yetenek Radar Tarama Raporları</span>
+                <span class="text-warning">%62</span>
+              </div>
+              <div class="fs-neon-ilerleme-iz">
+                <div class="fs-neon-ilerleme-dolgu fs-dolgu-sari" data-hedef-genislik="62%" style="width: 62%;"></div>
+              </div>
+            </div>
+
+            <div class="fs-neon-ilerleme-oge">
+              <div class="fs-neon-ilerleme-ust">
+                <span>1. Lig Takım Forma &amp; 10Hz GPS Yelek Sevkiyatı</span>
+                <span class="text-info">%84</span>
+              </div>
+              <div class="fs-neon-ilerleme-iz">
+                <div class="fs-neon-ilerleme-dolgu fs-dolgu-turkuaz" data-hedef-genislik="84%" style="width: 84%;"></div>
+              </div>
+            </div>
+
+            <div class="fs-neon-ilerleme-oge">
+              <div class="fs-neon-ilerleme-ust">
+                <span>Sezon İçi Transfermarkt Veri Senkronizasyonu</span>
+                <span class="text-success">Tamamlandı!</span>
+              </div>
+              <div class="fs-neon-ilerleme-iz">
+                <div class="fs-neon-ilerleme-dolgu fs-dolgu-yesil" data-hedef-genislik="100%" style="width: 100%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alt Geniş Bento: ApexCharts Koyu Neon Sezonluk xG & Kulüp Performans Grafiği -->
+        <div class="fs-bento-kutu fs-bento-grafik-hucre">
+          <div class="fs-bento-ust-baslik">
+            <div>
+              <h3><i class="fa-solid fa-wave-square text-danger"></i> Sezonluk Neon xG Eğrisi &amp; Kulüp Endeks Kıyaslaması</h3>
+              <small class="text-secondary" id="fsChartOzetBilgi">Anadolu Gücü SK &bull; Son 6 Hafta Kümülatif xG ve Gerçekleşen Gol Analizi</small>
+            </div>
+            <div class="fs-analiz-sekme-bar" role="tablist" aria-label="Analiz Grafik Türü">
+              <button type="button" class="fs-analiz-sekme-btn fs-aktif" data-crs-sekme="xg-trend">
+                <i class="fa-solid fa-chart-area me-1"></i>Haftalık xG vs Gol
+              </button>
+              <button type="button" class="fs-analiz-sekme-btn" data-crs-sekme="bolgesel">
+                <i class="fa-solid fa-chart-column me-1"></i>Bölgesel Endeks Kıyaslama
+              </button>
+            </div>
+          </div>
+
+          <div class="fs-kulup-veri-secici" role="group" aria-label="Kulüp Seçimi">
+            <button type="button" class="fs-kulup-veri-hap fs-aktif" data-crs-kulup="anadolu">Anadolu Gücü SK</button>
+            <button type="button" class="fs-kulup-veri-hap" data-crs-kulup="baskent">Başkent SK</button>
+            <button type="button" class="fs-kulup-veri-hap" data-crs-kulup="marmara">Marmara FK</button>
+            <button type="button" class="fs-kulup-veri-hap" data-crs-kulup="ege">Ege Yıldızı SK</button>
+          </div>
+
+          <div class="fs-chart-sarmal">
+            <div id="fsApexAnalizGrafik"></div>
+            <canvas id="fsCrsAnalizCanvas" class="d-none" aria-label="CRS Performans Grafiği"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Transfermarkt & Scout Oyuncu Vitrini -->
+  <section class="fs-oyuncu-vitrin-bolum" id="oyuncu-vitrin">
+    <div class="container">
+      <div class="fs-bolum-baslik-satir fs-gorunum-animasyon">
+        <div>
+          <h2 class="fs-bolum-baslik">Transfermarkt &amp; Scout Oyuncu Vitrini</h2>
+          <p class="fs-bolum-alt">Piyasa değeri, 90 dakika başına xG katkısı ve GPS sprint verilerine göre öne çıkan isimler</p>
+        </div>
+
+        <div class="fs-filtre-grup" role="group" aria-label="Mevki Filtresi">
+          <button type="button" class="fs-filtre-btn fs-aktif" data-mevki-filtre="tumu">Tümü</button>
+          <button type="button" class="fs-filtre-btn" data-mevki-filtre="forvet">Forvet</button>
+          <button type="button" class="fs-filtre-btn" data-mevki-filtre="orta-saha">Orta Saha</button>
+          <button type="button" class="fs-filtre-btn" data-mevki-filtre="defans">Defans</button>
+          <button type="button" class="fs-filtre-btn" data-mevki-filtre="kaleci">Kaleci</button>
+        </div>
+      </div>
+
+      <div class="row g-4" id="fsOyuncuKartListesi">
+        <!-- Oyuncu 1 -->
+        <div class="col-md-6 col-lg-4 fs-gorunum-animasyon" data-mevki="forvet" style="--fs-gecikme: 0.05s;">
+          <div class="fs-oyuncu-kart">
+            <div class="fs-oyuncu-kart-ust">
+              <div class="fs-oyuncu-kimlik">
+                <img src="assets/img/logo-anadolugucu.png" alt="Anadolu Gücü" class="fs-oyuncu-kulup-logo">
+                <div>
+                  <h3>Kerem Yılmaz</h3>
+                  <span>Santrafor &bull; 23 Yaş &bull; Anadolu Gücü</span>
+                </div>
+              </div>
+              <div class="fs-oyuncu-puan">88</div>
+            </div>
+            <div class="fs-oyuncu-deger-satir">
+              <small>Tahmini Piyasa Değeri</small>
+              <strong>€4.80M (+%18)</strong>
+            </div>
+            <div class="fs-oyuncu-etiket-satir">
+              <span class="fs-scout-mini-etiket">#CezaSahasıAvcısı</span>
+              <span class="fs-scout-mini-etiket">#ElitBitirici</span>
+            </div>
+            <div class="fs-oyuncu-metrikler">
+              <div class="fs-oyuncu-metrik"><span>xG / 90</span><strong>0.74</strong></div>
+              <div class="fs-oyuncu-metrik"><span>Maks. Hız</span><strong>34.4 km/s</strong></div>
+              <div class="fs-oyuncu-metrik"><span>Gol+Asist</span><strong>14</strong></div>
+            </div>
+            <div class="fs-oyuncu-barlar">
+              <div class="fs-oyuncu-bar-oge">
+                <div class="fs-oyuncu-bar-etiket"><span>Bitiricilik</span><span>%89</span></div>
+                <div class="fs-oyuncu-bar-iz"><div class="fs-oyuncu-bar-dolgu" style="width: 89%;"></div></div>
+              </div>
+              <div class="fs-oyuncu-bar-oge">
+                <div class="fs-oyuncu-bar-etiket"><span>Ceza Sahası Koşusu</span><span>%92</span></div>
+                <div class="fs-oyuncu-bar-iz"><div class="fs-oyuncu-bar-dolgu" style="width: 92%;"></div></div>
+              </div>
+            </div>
+            <div class="fs-oyuncu-aksiyonlar">
+              <button type="button" class="fs-scout-detay-btn" data-oyuncu-detay="Kerem Yılmaz">
+                <i class="fa-solid fa-magnifying-glass-chart me-1"></i> Scout Dosyası
+              </button>
+              <button type="button" class="fs-karsilastir-sec-btn" data-karsilastir-oyuncu="Kerem Yılmaz">
+                <i class="fa-solid fa-code-compare"></i> Kıyasla
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Oyuncu 2 -->
+        <div class="col-md-6 col-lg-4 fs-gorunum-animasyon" data-mevki="orta-saha" style="--fs-gecikme: 0.1s;">
+          <div class="fs-oyuncu-kart">
+            <div class="fs-oyuncu-kart-ust">
+              <div class="fs-oyuncu-kimlik">
+                <img src="assets/img/logo-anadolugucu.png" alt="Anadolu Gücü" class="fs-oyuncu-kulup-logo">
+                <div>
+                  <h3>Arda Keskin</h3>
+                  <span>Merkez Orta Saha &bull; 21 Yaş &bull; Anadolu Gücü</span>
+                </div>
+              </div>
+              <div class="fs-oyuncu-puan">86</div>
+            </div>
+            <div class="fs-oyuncu-deger-satir">
+              <small>Tahmini Piyasa Değeri</small>
+              <strong>€3.90M (+%24)</strong>
+            </div>
+            <div class="fs-oyuncu-etiket-satir">
+              <span class="fs-scout-mini-etiket">#DerinOyunKurucu</span>
+              <span class="fs-scout-mini-etiket">#HatKıranPas</span>
+            </div>
+            <div class="fs-oyuncu-metrikler">
+              <div class="fs-oyuncu-metrik"><span>Pas İsabeti</span><strong>%91</strong></div>
+              <div class="fs-oyuncu-metrik"><span>Mesafe / 90</span><strong>11.8 km</strong></div>
+              <div class="fs-oyuncu-metrik"><span>Kilit Pas</span><strong>38</strong></div>
+            </div>
+            <div class="fs-oyuncu-barlar">
+              <div class="fs-oyuncu-bar-oge">
+                <div class="fs-oyuncu-bar-etiket"><span>Oyun Kurma</span><span>%91</span></div>
+                <div class="fs-oyuncu-bar-iz"><div class="fs-oyuncu-bar-dolgu" style="width: 91%;"></div></div>
+              </div>
+              <div class="fs-oyuncu-bar-oge">
+                <div class="fs-oyuncu-bar-etiket"><span>Baskı Direnci</span><span>%86</span></div>
+                <div class="fs-oyuncu-bar-iz"><div class="fs-oyuncu-bar-dolgu" style="width: 86%;"></div></div>
+              </div>
+            </div>
+            <div class="fs-oyuncu-aksiyonlar">
+              <button type="button" class="fs-scout-detay-btn" data-oyuncu-detay="Arda Keskin">
+                <i class="fa-solid fa-magnifying-glass-chart me-1"></i> Scout Dosyası
+              </button>
+              <button type="button" class="fs-karsilastir-sec-btn" data-karsilastir-oyuncu="Arda Keskin">
+                <i class="fa-solid fa-code-compare"></i> Kıyasla
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Oyuncu 3 -->
+        <div class="col-md-6 col-lg-4 fs-gorunum-animasyon" data-mevki="forvet" style="--fs-gecikme: 0.15s;">
+          <div class="fs-oyuncu-kart">
+            <div class="fs-oyuncu-kart-ust">
+              <div class="fs-oyuncu-kimlik">
+                <img src="assets/img/logo-baskentsk.png" alt="Başkent SK" class="fs-oyuncu-kulup-logo">
+                <div>
+                  <h3>Burak Demirtaş</h3>
+                  <span>Sağ Kanat &bull; 24 Yaş &bull; Başkent SK</span>
+                </div>
+              </div>
+              <div class="fs-oyuncu-puan">85</div>
+            </div>
+            <div class="fs-oyuncu-deger-satir">
+              <small>Tahmini Piyasa Değeri</small>
+              <strong>€3.40M (+%15)</strong>
+            </div>
+            <div class="fs-oyuncu-etiket-satir">
+              <span class="fs-scout-mini-etiket">#35.1km/sRoket</span>
+              <span class="fs-scout-mini-etiket">#1v1Eksiltme</span>
+            </div>
+            <div class="fs-oyuncu-metrikler">
+              <div class="fs-oyuncu-metrik"><span>xA / 90</span><strong>0.41</strong></div>
+              <div class="fs-oyuncu-metrik"><span>Maks. Hız</span><strong>35.1 km/s</strong></div>
+              <div class="fs-oyuncu-metrik"><span>Dripling</span><strong>%74</strong></div>
+            </div>
+            <div class="fs-oyuncu-barlar">
+              <div class="fs-oyuncu-bar-oge">
+                <div class="fs-oyuncu-bar-etiket"><span>Patlayıcı Hız</span><span>%94</span></div>
+                <div class="fs-oyuncu-bar-iz"><div class="fs-oyuncu-bar-dolgu" style="width: 94%;"></div></div>
+              </div>
+              <div class="fs-oyuncu-bar-oge">
+                <div class="fs-oyuncu-bar-etiket"><span>1v1 Çalım</span><span>%84</span></div>
+                <div class="fs-oyuncu-bar-iz"><div class="fs-oyuncu-bar-dolgu" style="width: 84%;"></div></div>
+              </div>
+            </div>
+            <div class="fs-oyuncu-aksiyonlar">
+              <button type="button" class="fs-scout-detay-btn" data-oyuncu-detay="Burak Demirtaş">
+                <i class="fa-solid fa-magnifying-glass-chart me-1"></i> Scout Dosyası
+              </button>
+              <button type="button" class="fs-karsilastir-sec-btn" data-karsilastir-oyuncu="Burak Demirtaş">
+                <i class="fa-solid fa-code-compare"></i> Kıyasla
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Oyuncu 4 -->
+        <div class="col-md-6 col-lg-4 fs-gorunum-animasyon" data-mevki="defans" style="--fs-gecikme: 0.2s;">
+          <div class="fs-oyuncu-kart">
+            <div class="fs-oyuncu-kart-ust">
+              <div class="fs-oyuncu-kimlik">
+                <img src="assets/img/logo-marmarafk.png" alt="Marmara FK" class="fs-oyuncu-kulup-logo">
+                <div>
+                  <h3>Hakan Çelik</h3>
+                  <span>Stoper &bull; 25 Yaş &bull; Marmara FK</span>
+                </div>
+              </div>
+              <div class="fs-oyuncu-puan">84</div>
+            </div>
+            <div class="fs-oyuncu-deger-satir">
+              <small>Tahmini Piyasa Değeri</small>
+              <strong>€2.95M (+%12)</strong>
+            </div>
+            <div class="fs-oyuncu-etiket-satir">
+              <span class="fs-scout-mini-etiket">#HavaHakimi</span>
+              <span class="fs-scout-mini-etiket">#YüksekBlokStoper</span>
+            </div>
+            <div class="fs-oyuncu-metrikler">
+              <div class="fs-oyuncu-metrik"><span>Hava Topu</span><strong>%82</strong></div>
+              <div class="fs-oyuncu-metrik"><span>Top Kesme</span><strong>3.4 / 90</strong></div>
+              <div class="fs-oyuncu-metrik"><span>Uzun Pas</span><strong>%78</strong></div>
+            </div>
+            <div class="fs-oyuncu-barlar">
+              <div class="fs-oyuncu-bar-oge">
+                <div class="fs-oyuncu-bar-etiket"><span>Pozisyon Alma</span><span>%88</span></div>
+                <div class="fs-oyuncu-bar-iz"><div class="fs-oyuncu-bar-dolgu" style="width: 88%;"></div></div>
+              </div>
+              <div class="fs-oyuncu-bar-oge">
+                <div class="fs-oyuncu-bar-etiket"><span>İkili Mücadele</span><span>%85</span></div>
+                <div class="fs-oyuncu-bar-iz"><div class="fs-oyuncu-bar-dolgu" style="width: 85%;"></div></div>
+              </div>
+            </div>
+            <div class="fs-oyuncu-aksiyonlar">
+              <button type="button" class="fs-scout-detay-btn" data-oyuncu-detay="Hakan Çelik">
+                <i class="fa-solid fa-magnifying-glass-chart me-1"></i> Scout Dosyası
+              </button>
+              <button type="button" class="fs-karsilastir-sec-btn" data-karsilastir-oyuncu="Hakan Çelik">
+                <i class="fa-solid fa-code-compare"></i> Kıyasla
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Oyuncu 5 -->
+        <div class="col-md-6 col-lg-4 fs-gorunum-animasyon" data-mevki="orta-saha" style="--fs-gecikme: 0.25s;">
+          <div class="fs-oyuncu-kart">
+            <div class="fs-oyuncu-kart-ust">
+              <div class="fs-oyuncu-kimlik">
+                <img src="assets/img/logo-egeyıldızısk.png" alt="Ege Yıldızı SK" class="fs-oyuncu-kulup-logo">
+                <div>
+                  <h3>Caner Aksoy</h3>
+                  <span>Ofansif Orta Saha &bull; 22 Yaş &bull; Ege Yıldızı</span>
+                </div>
+              </div>
+              <div class="fs-oyuncu-puan">83</div>
+            </div>
+            <div class="fs-oyuncu-deger-satir">
+              <small>Tahmini Piyasa Değeri</small>
+              <strong>€2.60M (+%20)</strong>
+            </div>
+            <div class="fs-oyuncu-etiket-satir">
+              <span class="fs-scout-mini-etiket">#DuranTopUstası</span>
+              <span class="fs-scout-mini-etiket">#KilitAçıcı10</span>
+            </div>
+            <div class="fs-oyuncu-metrikler">
+              <div class="fs-oyuncu-metrik"><span>xG + xA</span><strong>0.62</strong></div>
+              <div class="fs-oyuncu-metrik"><span>Şut / 90</span><strong>3.1</strong></div>
+              <div class="fs-oyuncu-metrik"><span>Dikine Pas</span><strong>%84</strong></div>
+            </div>
+            <div class="fs-oyuncu-barlar">
+              <div class="fs-oyuncu-bar-oge">
+                <div class="fs-oyuncu-bar-etiket"><span>Yaratıcılık</span><span>%87</span></div>
+                <div class="fs-oyuncu-bar-iz"><div class="fs-oyuncu-bar-dolgu" style="width: 87%;"></div></div>
+              </div>
+              <div class="fs-oyuncu-bar-oge">
+                <div class="fs-oyuncu-bar-etiket"><span>Duran Top</span><span>%89</span></div>
+                <div class="fs-oyuncu-bar-iz"><div class="fs-oyuncu-bar-dolgu" style="width: 89%;"></div></div>
+              </div>
+            </div>
+            <div class="fs-oyuncu-aksiyonlar">
+              <button type="button" class="fs-scout-detay-btn" data-oyuncu-detay="Caner Aksoy">
+                <i class="fa-solid fa-magnifying-glass-chart me-1"></i> Scout Dosyası
+              </button>
+              <button type="button" class="fs-karsilastir-sec-btn" data-karsilastir-oyuncu="Caner Aksoy">
+                <i class="fa-solid fa-code-compare"></i> Kıyasla
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Oyuncu 6 -->
+        <div class="col-md-6 col-lg-4 fs-gorunum-animasyon" data-mevki="kaleci" style="--fs-gecikme: 0.3s;">
+          <div class="fs-oyuncu-kart">
+            <div class="fs-oyuncu-kart-ust">
+              <div class="fs-oyuncu-kimlik">
+                <img src="assets/img/logo-karadenizsk.png" alt="Karadeniz SK" class="fs-oyuncu-kulup-logo">
+                <div>
+                  <h3>Mert Aydın</h3>
+                  <span>Kaleci &bull; 26 Yaş &bull; Karadeniz SK</span>
+                </div>
+              </div>
+              <div class="fs-oyuncu-puan">85</div>
+            </div>
+            <div class="fs-oyuncu-deger-satir">
+              <small>Tahmini Piyasa Değeri</small>
+              <strong>€3.10M (+%14)</strong>
+            </div>
+            <div class="fs-oyuncu-etiket-satir">
+              <span class="fs-scout-mini-etiket">#YakınMesafeDuvarı</span>
+              <span class="fs-scout-mini-etiket">#+4.2PSxG</span>
+            </div>
+            <div class="fs-oyuncu-metrikler">
+              <div class="fs-oyuncu-metrik"><span>Kurtarış</span><strong>%81</strong></div>
+              <div class="fs-oyuncu-metrik"><span>Engellenen xG</span><strong>+4.2</strong></div>
+              <div class="fs-oyuncu-metrik"><span>Clean Sheet</span><strong>6</strong></div>
+            </div>
+            <div class="fs-oyuncu-barlar">
+              <div class="fs-oyuncu-bar-oge">
+                <div class="fs-oyuncu-bar-etiket"><span>Refleks</span><span>%90</span></div>
+                <div class="fs-oyuncu-bar-iz"><div class="fs-oyuncu-bar-dolgu" style="width: 90%;"></div></div>
+              </div>
+              <div class="fs-oyuncu-bar-oge">
+                <div class="fs-oyuncu-bar-etiket"><span>Ayakla Oyun Kurma</span><span>%80</span></div>
+                <div class="fs-oyuncu-bar-iz"><div class="fs-oyuncu-bar-dolgu" style="width: 80%;"></div></div>
+              </div>
+            </div>
+            <div class="fs-oyuncu-aksiyonlar">
+              <button type="button" class="fs-scout-detay-btn" data-oyuncu-detay="Mert Aydın">
+                <i class="fa-solid fa-magnifying-glass-chart me-1"></i> Scout Dosyası
+              </button>
+              <button type="button" class="fs-karsilastir-sec-btn" data-karsilastir-oyuncu="Mert Aydın">
+                <i class="fa-solid fa-code-compare"></i> Kıyasla
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Öne Çıkan Oyuncu & Maç Raporları — Pinterest Editoryal Dergi Pinboard -->
+  <section class="fs-raporlar-bolum" id="oyuncu-raporlari">
+    <div class="container">
+      <div class="fs-bolum-baslik-satir fs-gorunum-animasyon">
+        <div>
+          <span class="fs-giris-etiket mb-2"><i class="fa-solid fa-thumbtack"></i> EDİTORYAL TAKTİK PANO</span>
+          <h2 class="fs-bolum-baslik">Öne Çıkan Oyuncu &amp; Maç Raporları</h2>
+          <p class="fs-bolum-alt">Teknik heyetler ve scout departmanları için küratörlü görsel analiz pinleri</p>
+        </div>
+      </div>
+
+      <div class="fs-pinterest-rapor-bento">
+        <!-- Büyük Sol Ana Pin -->
+        <article class="fs-rapor-pin-kart fs-rapor-ana-pin" data-rapor-oku="orta-saha">
+          <img src="assets/img/analiz-rapor-1.jpg" alt="Orta Saha Taktik Analiz Raporu" class="fs-rapor-pin-bg">
+          <div class="fs-rapor-pin-karartma"></div>
+          <span class="fs-rapor-pin-ust-etiket"><i class="fa-solid fa-diagram-project me-1"></i> TAKTİK ANALİZ &bull; 5 DK OKUMA</span>
+          <span class="fs-pin-kaydet-hap"><i class="fa-solid fa-arrow-up-right-from-square"></i> Raporu Aç</span>
+
+          <div class="fs-rapor-pin-icerik">
+            <h3>Orta Saha Geçiş Oyunu ve 3. Bölge Lazer Pas Haritası Raporu</h3>
+            <p>
+              Baskı altında 3. bölgeye dikine hat kıran pas başarısı %84'e ulaşan merkez orta saha
+              oyuncularının ısı haritası ve karşı pres (Gegenpress) verileri.
+            </p>
+            <div class="fs-rapor-pin-meta">
+              <span><i class="fa-solid fa-user-tie text-danger me-1"></i> <strong class="text-white">Murat Yıldız</strong> &bull; Baş Maç Analisti</span>
+              <span>12 Kasım 2026</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Sağ Üst Pin -->
+        <article class="fs-rapor-pin-kart" data-rapor-oku="sprint-veri">
+          <img src="assets/img/analiz-rapor-2.jpg" alt="Sprint ve Fiziksel Performans Raporu" class="fs-rapor-pin-bg">
+          <div class="fs-rapor-pin-karartma"></div>
+          <span class="fs-rapor-pin-ust-etiket"><i class="fa-solid fa-bolt me-1"></i> 10Hz GPS TELEMETRİ</span>
+          <span class="fs-pin-kaydet-hap"><i class="fa-solid fa-arrow-up-right-from-square"></i> Raporu Aç</span>
+
+          <div class="fs-rapor-pin-icerik">
+            <h3>Kanat Oyuncuları 35.1 km/s Pik Sprint &amp; Toparlanma Verisi</h3>
+            <p>GPS yelek sensörleriyle ölçülen yüksek şiddetli koşu (HSR) ve nabız toparlanma analizi.</p>
+            <div class="fs-rapor-pin-meta">
+              <span><i class="fa-solid fa-user-tie text-info me-1"></i> <strong class="text-white">Selin Çay</strong> &bull; Performans Uzmanı</span>
+              <span>10 Kasım 2026</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Sağ Alt Pin -->
+        <article class="fs-rapor-pin-kart" data-rapor-oku="forvet-xg">
+          <img src="assets/img/analiz-rapor-3.jpg" alt="Forvet Bitiricilik ve xG Raporu" class="fs-rapor-pin-bg">
+          <div class="fs-rapor-pin-karartma"></div>
+          <span class="fs-rapor-pin-ust-etiket"><i class="fa-solid fa-sack-dollar me-1"></i> SCOUT &amp; DEĞERLEME</span>
+          <span class="fs-pin-kaydet-hap"><i class="fa-solid fa-arrow-up-right-from-square"></i> Raporu Aç</span>
+
+          <div class="fs-rapor-pin-icerik">
+            <h3>Forvet Bitiricilik (xGOT) ve Sezonluk Piyasa Değeri Sıçraması</h3>
+            <p>Ceza sahası şut kalitesiyle piyasa değerini ortalama +%18.5 artıran 12 santrafor.</p>
+            <div class="fs-rapor-pin-meta">
+              <span><i class="fa-solid fa-user-tie text-warning me-1"></i> <strong class="text-white">Mert Öztürk</strong> &bull; Scout Direktörü</span>
+              <span>08 Kasım 2026</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Analiz Edilecek Sıradaki Maç & Lig Puan / xG Tablosu -->
+  <section class="fs-koyu-bolum" id="lig-tablosu">
+    <div class="container">
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-5 fs-gorunum-animasyon" style="--fs-gecikme: 0.08s;">
+          <div class="fs-siradaki-mac h-100">
+            <div class="fs-mac-baslik d-flex justify-content-between align-items-center">
+              <h3>Sıradaki Canlı Analiz Maçı</h3>
+              <span class="badge bg-dark d-inline-flex align-items-center gap-1">
+                <span class="fs-canli-nokta"></span> TAKİPTE
+              </span>
+            </div>
+            <div class="fs-mac-govde">
+              <div class="fs-mac-karsilasma">
+                <div class="fs-mac-takim">
+                  <div class="fs-takim-daire">
+                    <img src="assets/img/logo-baskentsk.png" alt="Başkent SK Logosu">
+                  </div>
+                  <h4>Başkent SK</h4>
+                </div>
+                <span class="fs-vs-rozet">VS</span>
+                <div class="fs-mac-takim">
+                  <div class="fs-takim-daire fs-daire-ikinci">
+                    <img src="assets/img/logo-marmarafk.png" alt="Marmara FK Logosu">
+                  </div>
+                  <h4>Marmara FK</h4>
+                </div>
+              </div>
+
+              <div class="fs-mac-detay">
+                <h4>Süper Lig — 14. Hafta Analizi</h4>
+                <p>15 Kasım 2026 &bull; 19:00</p>
+
+                <div class="fs-stadyum-kart">
+                  <div class="fs-stadyum-kart-ust">
+                    <div>
+                      <span class="fs-stadyum-etiket">OYNANACAK STADYUM</span>
+                      <strong class="fs-stadyum-adi">
+                        <i class="fa-solid fa-landmark me-1"></i> Atatürk Olimpiyat Stadyumu
+                      </strong>
+                    </div>
+                    <button
+                      type="button"
+                      class="fs-kopyala-btn"
+                      data-kopyala-adres="Ziya Gökalp Mah., Olimpiyat Bulvarı, 34490 Başakşehir/İstanbul"
+                      title="Açık Adresi Kopyala"
+                    >
+                      <i class="fa-regular fa-copy me-1"></i> <span>Adresi Kopyala</span>
+                    </button>
+                  </div>
+
+                  <p class="fs-stadyum-adres">
+                    Ziya Gökalp Mah., Olimpiyat Bulvarı, 34490 Başakşehir / İstanbul
+                  </p>
+
+                  <div class="fs-saha-rozetler">
+                    <span><i class="fa-solid fa-users me-1"></i> 74.753 Kapasite</span>
+                    <span><i class="fa-solid fa-seedling me-1"></i> Doğal Çim</span>
+                    <span><i class="fa-solid fa-train-subway me-1"></i> M3 Olimpiyat Metrosu</span>
+                  </div>
+
+                  <div class="fs-mini-harita-kutu">
+                    <iframe
+                      title="Atatürk Olimpiyat Stadyumu Haritası"
+                      src="https://maps.google.com/maps?q=Atat%C3%BCrk%20Olimpiyat%20Stadyumu%20%C4%B0stanbul&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                      loading="lazy"
+                      referrerpolicy="no-referrer-when-downgrade"
+                    ></iframe>
+                  </div>
+
+                  <div class="fs-stadyum-aksiyonlar">
+                    <button
+                      type="button"
+                      class="fs-konum-detay-btn flex-grow-1"
+                      data-stadyum-ac="olimpiyat"
+                    >
+                      <i class="fa-solid fa-expand me-1"></i> Pop-up Harita &amp; Tüm Detaylar
+                    </button>
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&query=Atat%C3%BCrk+Olimpiyat+Stadyumu+%C4%B0stanbul"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="fs-yol-tarifi-btn"
+                    >
+                      <i class="fa-solid fa-diamond-turn-right me-1"></i> Yol Tarifi
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-7 fs-gorunum-animasyon" style="--fs-gecikme: 0.16s;">
+          <div class="fs-siradaki-mac h-100">
+            <div class="fs-mac-baslik d-flex justify-content-between align-items-center">
+              <h3>Lig Puan &amp; Analiz Tablosu</h3>
+              <a href="mac-arsivi.html" class="text-white text-decoration-none small fw-semibold">
+                Arşive Git <i class="fa-solid fa-arrow-right ms-1"></i>
+              </a>
+            </div>
+            <div class="table-responsive">
+              <table class="fs-lig-tablo" id="fsLigTablosu">
+                <thead>
+                  <tr>
+                    <th>S</th>
+                    <th>Takım</th>
+                    <th class="fs-siralanabilir" data-sirala-sutun="2" title="Sırala">O <i class="fa-solid fa-sort fs-sirala-ikon"></i></th>
+                    <th class="fs-siralanabilir" data-sirala-sutun="3" title="Galibiyete Göre Sırala">G <i class="fa-solid fa-sort fs-sirala-ikon"></i></th>
+                    <th class="fs-siralanabilir" data-sirala-sutun="4" title="Beraberliğe Göre Sırala">B <i class="fa-solid fa-sort fs-sirala-ikon"></i></th>
+                    <th class="fs-siralanabilir" data-sirala-sutun="5" title="Mağlubiyete Göre Sırala">M <i class="fa-solid fa-sort fs-sirala-ikon"></i></th>
+                    <th class="fs-siralanabilir" data-sirala-sutun="6" title="xG Verisine Göre Sırala">xG <i class="fa-solid fa-sort fs-sirala-ikon"></i></th>
+                    <th class="fs-siralanabilir fs-aktif-sirala" data-sirala-sutun="7" title="Puana Göre Sırala">P <i class="fa-solid fa-arrow-down-wide-short fs-sirala-ikon"></i></th>
+                    <th class="d-none d-sm-table-cell">Son 5</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="badge bg-success">1</span></td>
+                    <td>
+                      <div class="fs-tablo-takim">
+                        <img src="assets/img/logo-anadolugucu.png" alt="Anadolu Gücü">
+                        <strong>Anadolu Gücü</strong>
+                      </div>
+                    </td>
+                    <td>13</td>
+                    <td>10</td>
+                    <td>2</td>
+                    <td>1</td>
+                    <td>28.4</td>
+                    <td><strong>32</strong></td>
+                    <td class="d-none d-sm-table-cell">
+                      <div class="fs-form-dizisi" aria-label="Son 5 Maç Formu">
+                        <span class="fs-form-hap fs-form-g">G</span>
+                        <span class="fs-form-hap fs-form-g">G</span>
+                        <span class="fs-form-hap fs-form-b">B</span>
+                        <span class="fs-form-hap fs-form-g">G</span>
+                        <span class="fs-form-hap fs-form-g">G</span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge bg-primary">2</span></td>
+                    <td>
+                      <div class="fs-tablo-takim">
+                        <img src="assets/img/logo-baskentsk.png" alt="Başkent SK">
+                        <strong>Başkent SK</strong>
+                      </div>
+                    </td>
+                    <td>13</td>
+                    <td>9</td>
+                    <td>2</td>
+                    <td>2</td>
+                    <td>25.1</td>
+                    <td><strong>29</strong></td>
+                    <td class="d-none d-sm-table-cell">
+                      <div class="fs-form-dizisi">
+                        <span class="fs-form-hap fs-form-g">G</span>
+                        <span class="fs-form-hap fs-form-m">M</span>
+                        <span class="fs-form-hap fs-form-g">G</span>
+                        <span class="fs-form-hap fs-form-b">B</span>
+                        <span class="fs-form-hap fs-form-g">G</span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge bg-info text-dark">3</span></td>
+                    <td>
+                      <div class="fs-tablo-takim">
+                        <img src="assets/img/logo-marmarafk.png" alt="Marmara FK">
+                        <strong>Marmara FK</strong>
+                      </div>
+                    </td>
+                    <td>13</td>
+                    <td>8</td>
+                    <td>3</td>
+                    <td>2</td>
+                    <td>22.8</td>
+                    <td><strong>27</strong></td>
+                    <td class="d-none d-sm-table-cell">
+                      <div class="fs-form-dizisi">
+                        <span class="fs-form-hap fs-form-b">B</span>
+                        <span class="fs-form-hap fs-form-g">G</span>
+                        <span class="fs-form-hap fs-form-g">G</span>
+                        <span class="fs-form-hap fs-form-g">G</span>
+                        <span class="fs-form-hap fs-form-b">B</span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge bg-secondary">4</span></td>
+                    <td>
+                      <div class="fs-tablo-takim">
+                        <img src="assets/img/logo-egeyıldızısk.png" alt="Ege Yıldızı">
+                        <strong>Ege Yıldızı</strong>
+                      </div>
+                    </td>
+                    <td>13</td>
+                    <td>7</td>
+                    <td>3</td>
+                    <td>3</td>
+                    <td>19.6</td>
+                    <td><strong>24</strong></td>
+                    <td class="d-none d-sm-table-cell">
+                      <div class="fs-form-dizisi">
+                        <span class="fs-form-hap fs-form-m">M</span>
+                        <span class="fs-form-hap fs-form-g">G</span>
+                        <span class="fs-form-hap fs-form-b">B</span>
+                        <span class="fs-form-hap fs-form-b">B</span>
+                        <span class="fs-form-hap fs-form-g">G</span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge bg-secondary">5</span></td>
+                    <td>
+                      <div class="fs-tablo-takim">
+                        <img src="assets/img/logo-karadenizsk.png" alt="Karadeniz SK">
+                        <strong>Karadeniz SK</strong>
+                      </div>
+                    </td>
+                    <td>13</td>
+                    <td>6</td>
+                    <td>2</td>
+                    <td>5</td>
+                    <td>17.2</td>
+                    <td><strong>20</strong></td>
+                    <td class="d-none d-sm-table-cell">
+                      <div class="fs-form-dizisi">
+                        <span class="fs-form-hap fs-form-g">G</span>
+                        <span class="fs-form-hap fs-form-m">M</span>
+                        <span class="fs-form-hap fs-form-g">G</span>
+                        <span class="fs-form-hap fs-form-b">B</span>
+                        <span class="fs-form-hap fs-form-m">M</span>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Takım Ekipmanları Mağazası Bölümü -->
+  <section class="fs-magaza-bolum" id="ekipman-magaza">
+    <div class="container">
+      <div class="fs-magaza-ust fs-gorunum-animasyon">
+        <span class="fs-magaza-etiket">PROFESYONEL KULÜP TEDARİK</span>
+        <h2 class="fs-magaza-baslik">Takımlara Özel Ekipman Mağazası</h2>
+        <p class="fs-magaza-aciklama">
+          Antrenmanlardan resmi müsabakalara kadar bir futbol kulübünün ihtiyaç duyduğu
+          tüm teknik ve saha ekipmanları.
+        </p>
+      </div>
+
+      <!-- Kategori Filtreleri -->
+      <div class="fs-magaza-filtreler fs-gorunum-animasyon" role="group" aria-label="Mağaza Kategori Filtresi">
+        <button type="button" class="fs-magaza-filtre-btn fs-aktif" data-urun-filtre="tumu">Tüm Ekipmanlar</button>
+        <button type="button" class="fs-magaza-filtre-btn" data-urun-filtre="musabaka">Müsabaka &amp; Saha</button>
+        <button type="button" class="fs-magaza-filtre-btn" data-urun-filtre="analiz">Analiz &amp; Teknik Heyet</button>
+        <button type="button" class="fs-magaza-filtre-btn" data-urun-filtre="giyim">Giyim &amp; Koruma</button>
+      </div>
+
+      <div class="row g-4 fs-pinterest-urun-duvar" id="fsMagazaUrunIzgara">
+        <!-- Ürün 1 -->
+        <div class="col-md-6 col-lg-3 fs-gorunum-animasyon" data-urun-kategori="musabaka" style="--fs-gecikme: 0.04s;">
+          <div class="fs-urun-kart">
+            <div class="fs-urun-gorsel-kutu">
+              <span class="fs-urun-etiket-rozet fs-rozet-kirmizi">FIFA Quality Pro</span>
+              <button class="fs-begen-btn" type="button" aria-label="Favorilere Ekle">
+                <i class="fa-regular fa-heart"></i>
+              </button>
+              <img src="assets/img/urun-mac-topu.jpg" alt="Pro FIFA Onaylı Maç Topu" class="fs-urun-resim">
+              <div class="fs-urun-kaplama">
+                <span class="fs-hizli-incele"><i class="fa-solid fa-eye me-1"></i> Hızlı İncele</span>
+              </div>
+            </div>
+            <div class="fs-urun-govde">
+              <span class="fs-urun-kategori">Müsabaka Ekipmanı</span>
+              <h3 class="fs-urun-ad">Ferhat Pro FIFA Maç Topu</h3>
+              <div class="fs-urun-fiyat">2.450 TL</div>
+              <button class="fs-sepete-ekle-btn" type="button" data-urun="Ferhat Pro FIFA Maç Topu">
+                <i class="fa-solid fa-cart-plus me-2"></i>Sepete Ekle
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ürün 2 -->
+        <div class="col-md-6 col-lg-3 fs-gorunum-animasyon" data-urun-kategori="analiz" style="--fs-gecikme: 0.08s;">
+          <div class="fs-urun-kart">
+            <div class="fs-urun-gorsel-kutu">
+              <span class="fs-urun-etiket-rozet fs-rozet-turkuaz">10Hz CRS Sensör</span>
+              <button class="fs-begen-btn" type="button" aria-label="Favorilere Ekle">
+                <i class="fa-regular fa-heart"></i>
+              </button>
+              <img src="assets/img/urun-gps-yelek.jpg" alt="GPS Performans Takip Yeleği" class="fs-urun-resim">
+              <div class="fs-urun-kaplama">
+                <span class="fs-hizli-incele"><i class="fa-solid fa-eye me-1"></i> Hızlı İncele</span>
+              </div>
+            </div>
+            <div class="fs-urun-govde">
+              <span class="fs-urun-kategori">Analiz &amp; Teknoloji</span>
+              <h3 class="fs-urun-ad">GPS Performans Takip Yeleği</h3>
+              <div class="fs-urun-fiyat">4.890 TL</div>
+              <button class="fs-sepete-ekle-btn" type="button" data-urun="GPS Performans Takip Yeleği">
+                <i class="fa-solid fa-cart-plus me-2"></i>Sepete Ekle
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ürün 3 -->
+        <div class="col-md-6 col-lg-3 fs-gorunum-animasyon" data-urun-kategori="giyim" style="--fs-gecikme: 0.12s;">
+          <div class="fs-urun-kart">
+            <div class="fs-urun-gorsel-kutu">
+              <span class="fs-urun-etiket-rozet">Çok Satan Set</span>
+              <button class="fs-begen-btn" type="button" aria-label="Favorilere Ekle">
+                <i class="fa-regular fa-heart"></i>
+              </button>
+              <img src="assets/img/urun-takim-forma.jpg" alt="Kulüp Antrenman Forma Seti" class="fs-urun-resim">
+              <div class="fs-urun-kaplama">
+                <span class="fs-hizli-incele"><i class="fa-solid fa-eye me-1"></i> Hızlı İncele</span>
+              </div>
+            </div>
+            <div class="fs-urun-govde">
+              <span class="fs-urun-kategori">Takım Giyim</span>
+              <h3 class="fs-urun-ad">Pro Antrenman Forma Seti</h3>
+              <div class="fs-urun-fiyat">1.650 TL</div>
+              <button class="fs-sepete-ekle-btn" type="button" data-urun="Pro Antrenman Forma Seti">
+                <i class="fa-solid fa-cart-plus me-2"></i>Sepete Ekle
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ürün 4 -->
+        <div class="col-md-6 col-lg-3 fs-gorunum-animasyon" data-urun-kategori="giyim" style="--fs-gecikme: 0.16s;">
+          <div class="fs-urun-kart">
+            <div class="fs-urun-gorsel-kutu">
+              <button class="fs-begen-btn" type="button" aria-label="Favorilere Ekle">
+                <i class="fa-regular fa-heart"></i>
+              </button>
+              <img src="assets/img/urun-kaleci-eldiven.jpg" alt="Profesyonel Kaleci Eldiveni" class="fs-urun-resim">
+              <div class="fs-urun-kaplama">
+                <span class="fs-hizli-incele"><i class="fa-solid fa-eye me-1"></i> Hızlı İncele</span>
+              </div>
+            </div>
+            <div class="fs-urun-govde">
+              <span class="fs-urun-kategori">Kaleci Ekipmanı</span>
+              <h3 class="fs-urun-ad">Pro Grip Kaleci Eldiveni</h3>
+              <div class="fs-urun-fiyat">2.190 TL</div>
+              <button class="fs-sepete-ekle-btn" type="button" data-urun="Pro Grip Kaleci Eldiveni">
+                <i class="fa-solid fa-cart-plus me-2"></i>Sepete Ekle
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ürün 5 -->
+        <div class="col-md-6 col-lg-3 fs-gorunum-animasyon" data-urun-kategori="giyim" style="--fs-gecikme: 0.2s;">
+          <div class="fs-urun-kart">
+            <div class="fs-urun-gorsel-kutu">
+              <span class="fs-urun-etiket-rozet fs-rozet-kirmizi">Karbon Taban</span>
+              <button class="fs-begen-btn" type="button" aria-label="Favorilere Ekle">
+                <i class="fa-regular fa-heart"></i>
+              </button>
+              <img src="assets/img/urun-krampon.jpg" alt="Ferhat Pro Karbon Krampon" class="fs-urun-resim">
+              <div class="fs-urun-kaplama">
+                <span class="fs-hizli-incele"><i class="fa-solid fa-eye me-1"></i> Hızlı İncele</span>
+              </div>
+            </div>
+            <div class="fs-urun-govde">
+              <span class="fs-urun-kategori">Profesyonel Ayakkabı</span>
+              <h3 class="fs-urun-ad">Ferhat Pro Karbon Krampon</h3>
+              <div class="fs-urun-fiyat">3.790 TL</div>
+              <button class="fs-sepete-ekle-btn" type="button" data-urun="Ferhat Pro Karbon Krampon">
+                <i class="fa-solid fa-cart-plus me-2"></i>Sepete Ekle
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ürün 6 -->
+        <div class="col-md-6 col-lg-3 fs-gorunum-animasyon" data-urun-kategori="musabaka" style="--fs-gecikme: 0.24s;">
+          <div class="fs-urun-kart">
+            <div class="fs-urun-gorsel-kutu">
+              <button class="fs-begen-btn" type="button" aria-label="Favorilere Ekle">
+                <i class="fa-regular fa-heart"></i>
+              </button>
+              <img src="assets/img/urun-antrenman-hunisi.jpg" alt="24'lü Çeviklik ve Slalom Antrenman Seti" class="fs-urun-resim">
+              <div class="fs-urun-kaplama">
+                <span class="fs-hizli-incele"><i class="fa-solid fa-eye me-1"></i> Hızlı İncele</span>
+              </div>
+            </div>
+            <div class="fs-urun-govde">
+              <span class="fs-urun-kategori">Saha Antrenman</span>
+              <h3 class="fs-urun-ad">24'lü Çeviklik &amp; Slalom Seti</h3>
+              <div class="fs-urun-fiyat">1.290 TL</div>
+              <button class="fs-sepete-ekle-btn" type="button" data-urun="24'lü Çeviklik & Slalom Seti">
+                <i class="fa-solid fa-cart-plus me-2"></i>Sepete Ekle
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ürün 7 -->
+        <div class="col-md-6 col-lg-3 fs-gorunum-animasyon" data-urun-kategori="giyim" style="--fs-gecikme: 0.28s;">
+          <div class="fs-urun-kart">
+            <div class="fs-urun-gorsel-kutu">
+              <button class="fs-begen-btn" type="button" aria-label="Favorilere Ekle">
+                <i class="fa-regular fa-heart"></i>
+              </button>
+              <img src="assets/img/urun-tekmelik.jpg" alt="Karbon Fiber Koruyucu Tekmelik" class="fs-urun-resim">
+              <div class="fs-urun-kaplama">
+                <span class="fs-hizli-incele"><i class="fa-solid fa-eye me-1"></i> Hızlı İncele</span>
+              </div>
+            </div>
+            <div class="fs-urun-govde">
+              <span class="fs-urun-kategori">Koruyucu Ekipman</span>
+              <h3 class="fs-urun-ad">Karbon Fiber Pro Tekmelik</h3>
+              <div class="fs-urun-fiyat">980 TL</div>
+              <button class="fs-sepete-ekle-btn" type="button" data-urun="Karbon Fiber Pro Tekmelik">
+                <i class="fa-solid fa-cart-plus me-2"></i>Sepete Ekle
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ürün 8 -->
+        <div class="col-md-6 col-lg-3 fs-gorunum-animasyon" data-urun-kategori="analiz" style="--fs-gecikme: 0.32s;">
+          <div class="fs-urun-kart">
+            <div class="fs-urun-gorsel-kutu">
+              <button class="fs-begen-btn" type="button" aria-label="Favorilere Ekle">
+                <i class="fa-regular fa-heart"></i>
+              </button>
+              <img src="assets/img/urun-taktik-tahtasi.jpg" alt="Manyetik Teknik Direktör Taktik Panosu" class="fs-urun-resim">
+              <div class="fs-urun-kaplama">
+                <span class="fs-hizli-incele"><i class="fa-solid fa-eye me-1"></i> Hızlı İncele</span>
+              </div>
+            </div>
+            <div class="fs-urun-govde">
+              <span class="fs-urun-kategori">Teknik Heyet Donanımı</span>
+              <h3 class="fs-urun-ad">Manyetik Pro Taktik Panosu</h3>
+              <div class="fs-urun-fiyat">1.850 TL</div>
+              <button class="fs-sepete-ekle-btn" type="button" data-urun="Manyetik Pro Taktik Panosu">
+                <i class="fa-solid fa-cart-plus me-2"></i>Sepete Ekle
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-5">
+        <a href="magaza.html" class="fs-btn-ana">
+          <i class="fa-solid fa-store me-2"></i>Tüm Ekipman Kataloğunu Görüntüle
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teknik Heyet & Kullanıcı Yorumları — Pinterest Masonry "Wall of Love" Sosyal Duvar -->
+  <section class="fs-yorumlar-bolum fs-sosyal-duvar-bolum" id="kullanici-yorumlari">
+    <div class="container">
+      <div class="fs-bolum-baslik-satir fs-gorunum-animasyon">
+        <div>
+          <div class="fs-guven-ozet-hap mb-3">
+            <div class="fs-avatar-yigin" aria-hidden="true">
+              <img src="assets/img/logo-anadolugucu.png" alt="">
+              <img src="assets/img/logo-baskentsk.png" alt="">
+              <img src="assets/img/logo-marmarafk.png" alt="">
+              <img src="assets/img/logo-egeyıldızısk.png" alt="">
+              <img src="assets/img/logo-karadenizsk.png" alt="">
+            </div>
+            <span class="text-warning fw-bold small"><i class="fa-solid fa-star me-1"></i>4.96 / 5.0</span>
+            <span class="text-light small opacity-75">38+ Profesyonel Kulüp &amp; Akademi Onaylı</span>
+          </div>
+          <h2 class="fs-bolum-baslik text-white">Teknik Heyet &amp; <span class="fs-neon-vurgu-metin">Kulüp Deneyim Duvarı</span></h2>
+          <p class="fs-bolum-alt text-secondary">
+            Doğrulanmış CRS performans çıktıları, teknik analiz süreçleri ve kulüplerin ekipman geri bildirimleri
+          </p>
+        </div>
+
+        <div class="fs-filtre-grup" role="group" aria-label="Yorum Kategori Filtresi">
+          <button type="button" class="fs-filtre-btn fs-aktif" data-yorum-filtre="tumu">Tümü</button>
+          <button type="button" class="fs-filtre-btn" data-yorum-filtre="analiz">CRS &amp; Telemetri</button>
+          <button type="button" class="fs-filtre-btn" data-yorum-filtre="scout">Scout &amp; Transfer</button>
+          <button type="button" class="fs-filtre-btn" data-yorum-filtre="ekipman">Saha Ekipmanı</button>
+        </div>
+      </div>
+
+      <!-- Kinetik Canlı İstatistik & Alıntı Şeridi -->
+      <div class="fs-canli-alinti-serit" aria-hidden="true">
+        <div class="fs-canli-alinti-iz">
+          <div class="fs-kisa-alinti-hap"><i class="fa-solid fa-bolt text-warning"></i> <strong>+%31 xG Verimi</strong> &bull; Anadolu Gücü Analiz Departmanı</div>
+          <div class="fs-kisa-alinti-hap"><i class="fa-solid fa-satellite-dish text-info"></i> <strong>10Hz Sıfır Gecikme</strong> &bull; 218 Yüksek Şiddetli Sprint Kaydı</div>
+          <div class="fs-kisa-alinti-hap"><i class="fa-solid fa-medal text-danger"></i> <strong>FIFA Quality Pro</strong> &bull; 24 Saat İçinde Kulüp Tesisine Teslimat</div>
+          <div class="fs-kisa-alinti-hap"><i class="fa-solid fa-chart-pie text-success"></i> <strong>380+ Doğrulanmış Scout Raporu</strong> &bull; Transfer Dönemi Karar Destek</div>
+          <div class="fs-kisa-alinti-hap"><i class="fa-solid fa-bolt text-warning"></i> <strong>+%31 xG Verimi</strong> &bull; Anadolu Gücü Analiz Departmanı</div>
+          <div class="fs-kisa-alinti-hap"><i class="fa-solid fa-satellite-dish text-info"></i> <strong>10Hz Sıfır Gecikme</strong> &bull; 218 Yüksek Şiddetli Sprint Kaydı</div>
+          <div class="fs-kisa-alinti-hap"><i class="fa-solid fa-medal text-danger"></i> <strong>FIFA Quality Pro</strong> &bull; 24 Saat İçinde Kulüp Tesisine Teslimat</div>
+          <div class="fs-kisa-alinti-hap"><i class="fa-solid fa-chart-pie text-success"></i> <strong>380+ Doğrulanmış Scout Raporu</strong> &bull; Transfer Dönemi Karar Destek</div>
+        </div>
+      </div>
+
+      <!-- 3 Sütunlu Pinterest Masonry "Wall of Love" -->
+      <div class="fs-pinterest-yorum-duvari" id="fsPinterestYorumDuvari">
+        <!-- Pin 1: Gömülü Vaka Analiz Kartı -->
+        <article class="fs-duvar-pin-kart fs-vurgulu-pin" data-yorum-tur="analiz">
+          <div class="fs-pin-yazar-ust">
+            <div class="fs-pin-yazar-sol">
+              <img src="assets/img/logo-anadolugucu.png" alt="Anadolu Gücü" class="fs-pin-kulup-arma">
+              <div>
+                <h4>Serkan Yılmaz <i class="fa-solid fa-circle-check fs-dogrulanmis-ikon" title="Doğrulanmış Kulüp Analisti"></i></h4>
+                <span>Baş Maç Analisti &bull; Anadolu Gücü SK</span>
+              </div>
+            </div>
+            <span class="fs-pin-kategori-etiket">VAKA ANALİZİ</span>
+          </div>
+
+          <p class="fs-pin-yorum-metin">
+            "10Hz GPS Performans Takip Yelekleri ile 3D CRS Analiz Paneli'nin entegrasyonu soyunma odası devre arası
+            analizlerimizi tamamen değiştirdi. Kanat bindirmelerindeki sprint düşüşlerini canlı görüp anında hamle yapıyoruz."
+          </p>
+
+          <div class="fs-pin-gomulu-veri">
+            <div>
+              <small class="text-secondary d-block">DEVRE ARASI RAPOR SÜRESİ</small>
+              <strong class="text-white">18 dk <i class="fa-solid fa-arrow-right text-danger mx-1"></i> 2.5 dk</strong>
+            </div>
+            <span class="badge bg-success bg-opacity-25 text-success fs-6">+%31 xG</span>
+          </div>
+
+          <div class="fs-pin-alt-etkilesim">
+            <span><i class="fa-regular fa-clock me-1"></i>13. Hafta Maç Sonu</span>
+            <div class="fs-reaksiyon-grup">
+              <button type="button" class="fs-reaksiyon-hap" data-reaksiyon>🔥 <span>29</span></button>
+              <button type="button" class="fs-reaksiyon-hap" data-reaksiyon>👏 <span>18</span></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Pin 2: Gömülü Ekipman İnceleme Pin Kartı -->
+        <article class="fs-duvar-pin-kart" data-yorum-tur="ekipman">
+          <div class="fs-pin-yazar-ust">
+            <div class="fs-pin-yazar-sol">
+              <img src="assets/img/logo-baskentsk.png" alt="Başkent SK" class="fs-pin-kulup-arma">
+              <div>
+                <h4>Emre Karahan <i class="fa-solid fa-circle-check fs-dogrulanmis-ikon"></i></h4>
+                <span>Sportif Direktör &bull; Başkent SK</span>
+              </div>
+            </div>
+            <span class="fs-pin-kategori-etiket">TEDARİK</span>
+          </div>
+
+          <p class="fs-pin-yorum-metin">
+            "Yağışlı zeminde sıfır su emilimi ve kusursuz aerodinamik denge. Sipariş ettiğimiz 40 adet müsabaka topu ve antrenman seti ertesi sabah tesisimize ulaştı."
+          </p>
+
+          <div class="fs-pin-gomulu-urun">
+            <img src="assets/img/urun-mac-topu.jpg" alt="Ferhat Pro FIFA Maç Topu">
+            <div>
+              <strong class="text-white small d-block">Ferhat Pro FIFA Maç Topu</strong>
+              <span class="text-warning small"><i class="fa-solid fa-star"></i> 5.0 &bull; 40 Adet Kulüp Siparişi</span>
+            </div>
+          </div>
+
+          <div class="fs-pin-alt-etkilesim">
+            <span>Doğrulanmış CRS Siparişi</span>
+            <div class="fs-reaksiyon-grup">
+              <button type="button" class="fs-reaksiyon-hap" data-reaksiyon>🔥 <span>21</span></button>
+              <button type="button" class="fs-reaksiyon-hap" data-reaksiyon>⚡ <span>14</span></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Pin 3: Taktik Saha & Formasyon Analiz Kartı (Diğer Kartlarla Aynı Nizami Yapıda) -->
+        <article class="fs-duvar-pin-kart" data-yorum-tur="analiz">
+          <div class="fs-pin-yazar-ust">
+            <div class="fs-pin-yazar-sol">
+              <img src="assets/img/logo-trakyaspor.png" alt="Trakya Spor" class="fs-pin-kulup-arma">
+              <div>
+                <h4>Haldun Kılıç <i class="fa-solid fa-circle-check fs-dogrulanmis-ikon"></i></h4>
+                <span>Teknik Direktör &bull; Trakya Spor</span>
+              </div>
+            </div>
+            <span class="fs-pin-kategori-etiket">TAKTİK</span>
+          </div>
+
+          <p class="fs-pin-yorum-metin">
+            "3D izometrik saha üzerinde 3-5-2'ye döndüğümüzde kanat beklerimizin pas açılarını oyunculara görsel olarak izletmek taktik toplantıyı yarı yarıya kısalttı."
+          </p>
+
+          <div class="fs-pin-gomulu-veri">
+            <div>
+              <small class="text-secondary d-block">TAKTİK TOPLANTI VERİMİ</small>
+              <strong class="text-white">3-5-2 Lazer Pas Simülasyonu</strong>
+            </div>
+            <span class="badge bg-info bg-opacity-25 text-info fs-6">%50 Hız</span>
+          </div>
+
+          <div class="fs-pin-alt-etkilesim">
+            <span>Taktik Analiz Raporu</span>
+            <div class="fs-reaksiyon-grup">
+              <button type="button" class="fs-reaksiyon-hap" data-reaksiyon>🔥 <span>24</span></button>
+              <button type="button" class="fs-reaksiyon-hap" data-reaksiyon>👏 <span>34</span></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Pin 4: Scout & Radar Kıyaslama Deneyimi -->
+        <article class="fs-duvar-pin-kart" data-yorum-tur="scout">
+          <div class="fs-pin-yazar-ust">
+            <div class="fs-pin-yazar-sol">
+              <img src="assets/img/logo-marmarafk.png" alt="Marmara FK" class="fs-pin-kulup-arma">
+              <div>
+                <h4>Burak Demirtaş <i class="fa-solid fa-circle-check fs-dogrulanmis-ikon"></i></h4>
+                <span>A Takım Antrenörü &bull; Marmara FK</span>
+              </div>
+            </div>
+            <span class="fs-pin-kategori-etiket">SCOUT</span>
+          </div>
+
+          <p class="fs-pin-yorum-metin">
+            "Transfer listemizdeki iki kanat oyuncusunu Head-to-Head radar modülünde üst üste koyup 90 dakika başına xA ve patlayıcı sprint verilerini saniyeler içinde yönetim kuruluna sunduk."
+          </p>
+
+          <div class="fs-pin-gomulu-veri">
+            <div>
+              <small class="text-secondary d-block">KARAR DESTEK MODÜLÜ</small>
+              <strong class="text-white">Head-to-Head Radar Kıyas</strong>
+            </div>
+            <span class="badge bg-danger bg-opacity-25 text-danger fs-6">6 Metrik</span>
+          </div>
+
+          <div class="fs-pin-alt-etkilesim">
+            <span>Kış Transfer Dönemi</span>
+            <div class="fs-reaksiyon-grup">
+              <button type="button" class="fs-reaksiyon-hap" data-reaksiyon>🔥 <span>19</span></button>
+              <button type="button" class="fs-reaksiyon-hap" data-reaksiyon>👏 <span>11</span></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Pin 5: U19 Akademi Gelişim Vaka Pin Kartı -->
+        <article class="fs-duvar-pin-kart" data-yorum-tur="scout">
+          <div class="fs-pin-yazar-ust">
+            <div class="fs-pin-yazar-sol">
+              <img src="assets/img/logo-egeyıldızısk.png" alt="Ege Yıldızı SK" class="fs-pin-kulup-arma">
+              <div>
+                <h4>Cemil Akbulut <i class="fa-solid fa-circle-check fs-dogrulanmis-ikon"></i></h4>
+                <span>Akademi Koordinatörü &bull; Ege Yıldızı SK</span>
+              </div>
+            </div>
+            <span class="fs-pin-kategori-etiket">AKADEMİ</span>
+          </div>
+
+          <p class="fs-pin-yorum-metin">
+            "U19 elit akademi oyuncularımızın piyasa değeri projeksiyonlarını ve yüksek şiddetli koşu gelişimlerini haftalık takip ediyoruz. 3 genç oyuncumuz A takım kadrosuna yükseldi."
+          </p>
+
+          <div class="fs-pin-gomulu-veri">
+            <div>
+              <small class="text-secondary d-block">AKADEMİ A TAKIM GEÇİŞİ</small>
+              <strong class="text-info">3 Profesyonel İmza (2026)</strong>
+            </div>
+            <i class="fa-solid fa-award text-warning fs-4"></i>
+          </div>
+
+          <div class="fs-pin-alt-etkilesim">
+            <span>Elit Akademi Raporu</span>
+            <div class="fs-reaksiyon-grup">
+              <button type="button" class="fs-reaksiyon-hap" data-reaksiyon>🔥 <span>26</span></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Pin 6: Kaleci Departmanı Ekipman Pin Kartı -->
+        <article class="fs-duvar-pin-kart" data-yorum-tur="ekipman">
+          <div class="fs-pin-yazar-ust">
+            <div class="fs-pin-yazar-sol">
+              <img src="assets/img/logo-karadenizsk.png" alt="Karadeniz SK" class="fs-pin-kulup-arma">
+              <div>
+                <h4>Onur Şahin <i class="fa-solid fa-circle-check fs-dogrulanmis-ikon"></i></h4>
+                <span>Kaleci Antrenörü &bull; Karadeniz SK</span>
+              </div>
+            </div>
+            <span class="fs-pin-kategori-etiket">EKİPMAN</span>
+          </div>
+
+          <p class="fs-pin-yorum-metin">
+            "4mm Alman Contact lateks yüzeyi sağanak yağışlı deplasman maçında bile sıfır top kaçırma sağladı. Parmak koruma ergonomisi çok başarılı."
+          </p>
+
+          <div class="fs-pin-gomulu-urun">
+            <img src="assets/img/urun-kaleci-eldiven.jpg" alt="Pro Grip Kaleci Eldiveni">
+            <div>
+              <strong class="text-white small d-block">Pro Grip 4mm Contact Eldiven</strong>
+              <span class="text-success small">Islak Zemin Saha Testi: Tam Not</span>
+            </div>
+          </div>
+
+          <div class="fs-pin-alt-etkilesim">
+            <span>Kaleci Departmanı</span>
+            <div class="fs-reaksiyon-grup">
+              <button type="button" class="fs-reaksiyon-hap" data-reaksiyon>👏 <span>17</span></button>
+              <button type="button" class="fs-reaksiyon-hap" data-reaksiyon>⚡ <span>9</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Ziyaretçi Deneyimini Duvara Pinleme Formu -->
+      <div class="fs-yorum-ekle-kutu mt-4 fs-gorunum-animasyon" style="border-radius: 22px; background: rgba(16, 23, 38, 0.9); border: 1px solid rgba(255,255,255,0.11);">
+        <div class="row align-items-center g-3">
+          <div class="col-lg-4">
+            <h4 class="text-white mb-1 fs-5"><i class="fa-solid fa-thumbtack me-2 text-danger"></i>Deneyiminizi Duvara Pinleyin</h4>
+            <p class="text-secondary small m-0">Yorumunuz anında 3D kart olarak kulüp duvarının en üstüne sabitlenir.</p>
+          </div>
+          <div class="col-lg-8">
+            <form id="fsYeniYorumForm" class="row g-2">
+              <div class="col-sm-4">
+                <input type="text" id="fsYorumAd" class="fs-form-input" placeholder="Adınız Soyadınız" required>
+              </div>
+              <div class="col-sm-3">
+                <input type="text" id="fsYorumUnvan" class="fs-form-input" placeholder="Göreviniz / Kulüp" required>
+              </div>
+              <div class="col-sm-3">
+                <input type="text" id="fsYorumIcerik" class="fs-form-input" placeholder="Deneyiminizi yazın..." required>
+              </div>
+              <div class="col-sm-2">
+                <button type="submit" class="fs-giris-submit-btn h-100 py-2">Pinle</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kulüp CRS & Scout Demo Başvuru Alanı -->
+  <section class="fs-demo-bolum" id="demo-talep">
+    <div class="container">
+      <div class="fs-demo-kart fs-gorunum-animasyon">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-5">
+            <span class="fs-giris-etiket mb-2"><i class="fa-solid fa-rocket"></i> KULÜPLERE ÖZEL ONBOARDING</span>
+            <h2 class="text-white fw-bold fs-3 mb-2">Kulübünüz İçin CRS &amp; Scout Demosu İsteyin</h2>
+            <p class="text-light opacity-75 m-0 small">
+              Akademiniz veya A takımınız için 14 günlük ücretsiz xG analiz paneli ve toplu ekipman teklifi alın.
+            </p>
+          </div>
+          <div class="col-lg-7">
+            <form id="fsDemoForm" class="row g-2">
+              <div class="col-md-4">
+                <input type="text" id="fsDemoKulup" class="fs-form-input" placeholder="Kulüp / Akademi Adı" required>
+              </div>
+              <div class="col-md-4">
+                <input type="email" id="fsDemoEmail" class="fs-form-input" placeholder="Yetkili E-posta" required>
+              </div>
+              <div class="col-md-4">
+                <select id="fsDemoPaket" class="fs-form-input">
+                  <option value="Tam CRS + Scout Paketi">Tam CRS + Scout Paketi</option>
+                  <option value="xG Maç & Oyuncu Analizi">xG Maç &amp; Oyuncu Analizi</option>
+                  <option value="Toplu Takım Ekipman Teklifi">Toplu Takım Ekipman Teklifi</option>
+                </select>
+              </div>
+              <div class="col-12 d-flex justify-content-end mt-2">
+                <button type="submit" class="fs-btn-ana">
+                  <i class="fa-solid fa-paper-plane"></i> Demo &amp; Teklif Talebi Gönder
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Alt Bilgi (Footer) -->
+  <footer class="fs-alt-bilgi">
+    <div class="container">
+      <div class="fs-bulten-kutu">
+        <h3>Haftalık Maç Analizleri &amp; Ekipman Kampanyaları</h3>
+        <p>Kulüplere özel scout bültenleri ve yeni ürün stokları için e-posta listemize katılın.</p>
+        <form class="fs-bulten-form" id="fsBultenForm">
+          <input type="email" placeholder="Kurumsal e-posta adresiniz..." required>
+          <button type="submit" aria-label="Abone Ol">
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </form>
+      </div>
+
+      <div class="row g-4 fs-footer-linkler">
+        <div class="col-lg-4">
+          <a href="#anasayfa" class="fs-marka-logo">
+            <img src="assets/img/logo-ferhatspor.png" alt="Ferhat Spor Logosu" class="fs-marka-resim">
+            FERHAT<span>SPOR</span>
+          </a>
+          <p class="fs-footer-aciklama">
+            Futbol maç analizleri, oyuncu performans raporları ve profesyonel takım ekipmanlarını
+            tek çatı altında sunan entegre spor teknolojileri platformu.
+          </p>
+          <div class="fs-iletisim-satirlar">
+            <div><i class="fa-solid fa-location-dot"></i> Spor Teknopark Cad. No: 42, İstanbul</div>
+            <div><i class="fa-solid fa-phone"></i> +90 (212) 555 01 90</div>
+            <div><i class="fa-solid fa-envelope"></i> info@ferhatspor.com</div>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-2 offset-lg-1">
+          <h4>Analiz &amp; Veri</h4>
+          <ul>
+            <li><a href="#analiz-paneli">CRS Paneli</a></li>
+            <li><a href="#oyuncu-vitrin">Scout Vitrini</a></li>
+            <li><a href="#oyuncu-raporlari">Scout Raporları</a></li>
+            <li><a href="#lig-tablosu">Lig Puan Durumu</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h4>Mağaza</h4>
+          <ul>
+            <li><a href="#ekipman-magaza">Maç Topları</a></li>
+            <li><a href="#ekipman-magaza">GPS Yelekler</a></li>
+            <li><a href="#ekipman-magaza">Takım Formaları</a></li>
+            <li><a href="magaza.html">Tüm Katalog</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3">
+          <h4>Sosyal Medya</h4>
+          <div class="fs-sosyal-ikonlar">
+            <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="fs-telif-satir">
+        <p>&copy; 2026 Ferhat Spor. Tüm hakları saklıdır.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Yukarı Çık Butonu & Toast Kapsayıcı -->
+  <button type="button" class="fs-yukari-cik-btn" id="fsYukariCikBtn" aria-label="Yukarı Çık">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+  <div class="fs-toast-kapsayici" id="fsToastKapsayici" aria-live="polite"></div>
+
+  <!-- Stadyum, Harita & Oynanan Alan Detayları Açılır Penceresi -->
+  <div class="fs-modal-arka" id="fsStadyumModal" aria-hidden="true" role="dialog" aria-labelledby="fsModalStadyumBaslik">
+    <div class="fs-modal-kutu">
+      <div class="fs-modal-ust">
+        <div>
+          <span class="fs-modal-etiket" id="fsModalMacBilgi">SÜPER LİG &bull; 14. HAFTA</span>
+          <h3 id="fsModalStadyumBaslik">Atatürk Olimpiyat Stadyumu</h3>
+        </div>
+        <button type="button" class="fs-modal-kapat" id="fsModalKapatBtn" aria-label="Pencereyi Kapat">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="fs-modal-govde">
+        <div class="fs-modal-harita">
+          <iframe
+            id="fsModalHaritaIframe"
+            title="Stadyum Konum Haritası"
+            src="https://maps.google.com/maps?q=Atat%C3%BCrk%20Olimpiyat%20Stadyumu%20%C4%B0stanbul&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+
+        <div class="fs-modal-adres-bar">
+          <div>
+            <small>AÇIK ADRES &amp; KOORDİNAT</small>
+            <p id="fsModalAdresMetin">Ziya Gökalp Mah., Olimpiyat Bulvarı, 34490 Başakşehir / İstanbul</p>
+          </div>
+          <div class="fs-modal-adres-butonlar">
+            <button type="button" class="fs-kopyala-btn" id="fsModalKopyalaBtn" data-kopyala-adres="">
+              <i class="fa-regular fa-copy me-1"></i> <span>Adresi Kopyala</span>
+            </button>
+            <a
+              id="fsModalYolTarifiLink"
+              href="https://www.google.com/maps/search/?api=1&query=Atat%C3%BCrk+Olimpiyat+Stadyumu+%C4%B0stanbul"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="fs-yol-tarifi-btn"
+            >
+              <i class="fa-solid fa-diamond-turn-right me-1"></i> Haritalar'da Aç
+            </a>
+          </div>
+        </div>
+
+        <div class="fs-modal-bilgi-izgara">
+          <div class="fs-modal-bilgi-oge">
+            <i class="fa-solid fa-train-subway"></i>
+            <div>
+              <span>Toplu Taşıma &amp; Ulaşım</span>
+              <strong id="fsModalUlasim">M3 Olimpiyat Metro İstasyonu (3 dk yürüme) &bull; P1-P4 Otopark</strong>
+            </div>
+          </div>
+          <div class="fs-modal-bilgi-oge">
+            <i class="fa-solid fa-door-open"></i>
+            <div>
+              <span>Scout &amp; Analiz Girişi</span>
+              <strong id="fsModalGiris">Batı VIP &amp; Basın Kapısı (B-2 Noktası)</strong>
+            </div>
+          </div>
+          <div class="fs-modal-bilgi-oge">
+            <i class="fa-solid fa-ruler-combined"></i>
+            <div>
+              <span>Zemin &amp; Saha Ölçüsü</span>
+              <strong id="fsModalZemin">Doğal Çim &bull; 105m x 68m (FIFA Standart)</strong>
+            </div>
+          </div>
+          <div class="fs-modal-bilgi-oge">
+            <i class="fa-solid fa-users"></i>
+            <div>
+              <span>Kapasite &amp; Hava Durumu</span>
+              <strong id="fsModalKapasite">74.753 Seyirci &bull; 14&deg;C Açık</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hızlı İncele Ürün Detay Modalı -->
+  <div class="fs-modal-arka" id="fsUrunDetayModal" aria-hidden="true" role="dialog" aria-labelledby="fsUrunModalBaslik">
+    <div class="fs-modal-kutu fs-urun-modal-kutu">
+      <button type="button" class="fs-modal-kapat fs-urun-modal-kapat" id="fsUrunModalKapatBtn" aria-label="Pencereyi Kapat">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="row g-0 align-items-center">
+        <div class="col-md-6">
+          <div class="fs-urun-modal-gorsel-kutu">
+            <img id="fsUrunModalResim" src="assets/img/urun-mac-topu.jpg" alt="Ürün Görseli">
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="fs-urun-modal-icerik">
+            <span class="fs-urun-modal-kategori" id="fsUrunModalKategori">MÜSABAKA EKİPMANI</span>
+            <h3 id="fsUrunModalBaslik">Ferhat Pro FIFA Maç Topu</h3>
+            <div class="fs-urun-modal-fiyat" id="fsUrunModalFiyat">2.450 TL</div>
+            <p class="fs-urun-modal-aciklama" id="fsUrunModalAciklama"></p>
+            <ul class="fs-urun-modal-ozellikler" id="fsUrunModalOzellikler"></ul>
+            <button type="button" class="fs-sepete-ekle-btn w-100 mt-3" id="fsUrunModalSepetBtn">
+              <i class="fa-solid fa-cart-plus me-2"></i>Sepete Ekle
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scout Oyuncu Dosyası Modalı -->
+  <div class="fs-modal-arka" id="fsScoutModal" aria-hidden="true" role="dialog" aria-labelledby="fsScoutModalAd">
+    <div class="fs-modal-kutu" style="max-width: 620px;">
+      <div class="fs-modal-ust">
+        <div>
+          <span class="fs-modal-etiket" id="fsScoutModalMevki">TRANSFERMARKT &amp; CRS SCOUT DOSYASI</span>
+          <h3 id="fsScoutModalAd">Oyuncu Adı</h3>
+        </div>
+        <button type="button" class="fs-modal-kapat" id="fsScoutModalKapatBtn" aria-label="Kapat">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="fs-modal-govde">
+        <div class="d-flex align-items-center gap-3 mb-3 p-3 rounded-3" style="background: #0d111a; border: 1px solid rgba(255,255,255,0.08);">
+          <img id="fsScoutModalLogo" src="assets/img/logo-anadolugucu.png" alt="Kulüp Logosu" style="width: 56px; height: 56px; border-radius: 50%; object-fit: cover;">
+          <div>
+            <strong class="text-white d-block" id="fsScoutModalKulup">Kulüp Adı</strong>
+            <span class="text-warning small fw-bold" id="fsScoutModalDeger">Piyasa Değeri: €4.80M</span>
+          </div>
+        </div>
+        <p class="text-light opacity-75 small mb-3" id="fsScoutModalNot"></p>
+        <div class="fs-radar-kutu mb-3">
+          <canvas id="fsScoutRadarCanvas" aria-label="Oyuncu Yetenek Radar Grafiği"></canvas>
+        </div>
+        <div class="fs-modal-bilgi-izgara" id="fsScoutModalMetrikIzgara"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Örnek Rapor Önizleme & İndirme Modalı -->
+  <div class="fs-modal-arka" id="fsRaporModal" aria-hidden="true" role="dialog" aria-labelledby="fsRaporModalBaslik">
+    <div class="fs-modal-kutu" style="max-width: 640px;">
+      <div class="fs-modal-ust">
+        <div>
+          <span class="fs-modal-etiket">FERHAT SPOR CRS &bull; ÖRNEK ANALİZ ÇIKTISI</span>
+          <h3 id="fsRaporModalBaslik">13. Hafta Maç &amp; Scout Özet Raporu</h3>
+        </div>
+        <button type="button" class="fs-modal-kapat" id="fsRaporModalKapatBtn" aria-label="Kapat">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="fs-modal-govde">
+        <div class="p-3 rounded-3 mb-3" style="background: #0d111a; border: 1px solid rgba(255,255,255,0.08);">
+          <div class="d-flex justify-content-between text-white small mb-2">
+            <strong>Anadolu Gücü 3 - 1 Karadeniz SK</strong>
+            <span class="text-success fw-bold">xG: 2.48 vs 1.12</span>
+          </div>
+          <ul class="m-0 ps-3 text-secondary small">
+            <li>Takım Toplam Mesafesi: 114.6 km &bull; Yüksek Şiddetli Sprint: 218 adet</li>
+            <li>3. Bölge Dikine Pas Başarısı: %84 (Lig Ortalaması: %71)</li>
+            <li>Maçın Oyuncusu: Kerem Yılmaz (8.9 CRS Puanı &bull; 0.72 xG)</li>
+            <li>CRS Ekipman Notu: GPS Sensör Modülü v4.2 tam senkronize</li>
+          </ul>
+        </div>
+        <button type="button" class="fs-btn-ana w-100" id="fsRaporIndirAksiyonBtn">
+          <i class="fa-solid fa-download me-2"></i>Örnek Rapor Dosyasını İndir (.txt)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Yüzen Scout Oyuncu Karşılaştırma Tepsisi -->
+  <div class="fs-karsilastir-tepsi" id="fsKarsilastirTepsi" aria-live="polite">
+    <div class="fs-tepsi-oyuncular" id="fsTepsiOyuncular"></div>
+    <div class="d-flex align-items-center gap-2">
+      <button type="button" class="fs-konum-detay-btn" id="fsKiyasModalAcBtn">
+        <i class="fa-solid fa-chart-radar me-1"></i> Radar Kıyasla
+      </button>
+      <button type="button" class="fs-kopyala-btn" id="fsKiyasTemizleBtn">Temizle</button>
+    </div>
+  </div>
+
+  <!-- 2 Oyuncu Head-to-Head Radar Karşılaştırma Modalı -->
+  <div class="fs-modal-arka" id="fsKarsilastirModal" aria-hidden="true" role="dialog" aria-labelledby="fsKiyasModalBaslik">
+    <div class="fs-modal-kutu" style="max-width: 780px;">
+      <div class="fs-modal-ust">
+        <div>
+          <span class="fs-modal-etiket">TRANSFERMARKT &amp; CRS HEAD-TO-HEAD</span>
+          <h3 id="fsKiyasModalBaslik">Scout Oyuncu Performans Karşılaştırması</h3>
+        </div>
+        <button type="button" class="fs-modal-kapat" id="fsKarsilastirModalKapatBtn" aria-label="Kapat">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="fs-modal-govde">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 p-3 rounded-3 mb-3" style="background: #0d111a; border: 1px solid rgba(255,255,255,0.08);">
+          <div class="d-flex align-items-center gap-2" id="fsKiyasBaslikSol"></div>
+          <span class="badge bg-danger px-3 py-2">VS</span>
+          <div class="d-flex align-items-center gap-2" id="fsKiyasBaslikSag"></div>
+        </div>
+        <div class="row g-4 align-items-center">
+          <div class="col-md-6">
+            <div class="fs-karsilastir-radar-kutu">
+              <canvas id="fsKarsilastirRadarCanvas" aria-label="İkili Oyuncu Radar Grafiği"></canvas>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div id="fsKarsilastirOzetIzgara"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Analiz Raporu Okuma Modalı -->
+  <div class="fs-modal-arka" id="fsMakaleRaporModal" aria-hidden="true" role="dialog" aria-labelledby="fsMakaleModalBaslik">
+    <div class="fs-modal-kutu" style="max-width: 680px;">
+      <div class="fs-modal-ust">
+        <div>
+          <span class="fs-modal-etiket" id="fsMakaleModalEtiket">TAKTİK ANALİZ RAPORU</span>
+          <h3 id="fsMakaleModalBaslik">Rapor Başlığı</h3>
+        </div>
+        <button type="button" class="fs-modal-kapat" id="fsMakaleModalKapatBtn" aria-label="Kapat">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="fs-modal-govde">
+        <div class="small text-warning fw-semibold mb-2" id="fsMakaleModalYazar"></div>
+        <p class="text-light opacity-75 small mb-3" id="fsMakaleModalOzet"></p>
+        <div class="fs-modal-bilgi-izgara mb-3" id="fsMakaleModalMetrikler"></div>
+        <div class="p-3 rounded-3 mb-3" style="background: #0d111a; border: 1px solid rgba(255,255,255,0.08);">
+          <strong class="text-white small d-block mb-2">Teknik Heyet &amp; Scout Bulguları:</strong>
+          <ul class="list-unstyled m-0 text-secondary small" id="fsMakaleModalMaddeler"></ul>
+        </div>
+        <button type="button" class="fs-btn-ana w-100" id="fsMakaleRaporIndirBtn">
+          <i class="fa-solid fa-file-arrow-down me-2"></i>Analiz Raporu Özetini İndir (.txt)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.49.0/dist/apexcharts.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/charts-plugin.js"></script>
+  <script src="assets/js/ui-components.js"></script>
+</body>
+</html>

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maç Arşivi &amp; Geçmiş Maç Özetleri | Ferhat Spor</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/enhancements.css">
+</head>
+<body class="fs-sayfa-govde">
+
+  <div class="fs-yukleme-ekrani" id="fsYuklemeEkrani" aria-hidden="true">
+    <div class="fs-yukleme-ic">
+      <div class="fs-yukleme-arma-kutu">
+        <img src="assets/img/logo-ferhatspor.png" alt="Ferhat Spor Yükleniyor">
+      </div>
+      <div class="fs-yukleme-yazi">FERHAT<span>SPOR</span></div>
+      <div class="fs-yukleme-bar"></div>
+    </div>
+  </div>
+  <div class="fs-kaydirma-cubugu" id="fsKaydirmaCubugu" aria-hidden="true"></div>
+  <div class="fs-ozel-imlec" id="fsOzelImlec" aria-hidden="true">
+    <div class="fs-imlec-nisangah" id="fsImlecNisangah">
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="24" r="20" stroke="#ee1e46" stroke-width="1.5" stroke-dasharray="5 4" stroke-opacity="0.85"/>
+        <path d="M24 2V8M24 40V46M2 24H8M40 24H46" stroke="#36b9cc" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="fs-imlec-top-merkez" id="fsImlecMerkez"><i class="fa-solid fa-futbol"></i></div>
+  </div>
+
+  <!-- Üst Menü -->
+  <header class="fs-ust-menu" id="fsUstMenu">
+    <div class="container">
+      <div class="fs-menu-ic">
+        <a href="index.html" class="fs-marka-logo">
+          <img src="assets/img/logo-ferhatspor.png" alt="Ferhat Spor Logosu" class="fs-marka-resim">
+          FERHAT<span>SPOR</span>
+        </a>
+
+        <nav class="fs-navigasyon d-none d-lg-flex" aria-label="Ana Menü">
+          <a href="index.html" class="fs-nav-link">Ana Sayfa</a>
+          <a href="index.html#analiz-paneli" class="fs-nav-link">CRS Analiz</a>
+          <a href="index.html#oyuncu-vitrin" class="fs-nav-link">Scout Vitrini</a>
+          <a href="index.html#oyuncu-raporlari" class="fs-nav-link">Raporlar</a>
+          <a href="index.html#lig-tablosu" class="fs-nav-link">Lig Verileri</a>
+          <a href="mac-arsivi.html" class="fs-nav-link fs-aktif">Maç Arşivi</a>
+          <a href="magaza.html" class="fs-nav-link">Mağaza</a>
+        </nav>
+
+        <div class="fs-menu-sag">
+          <form class="d-none d-md-flex fs-arama-sarmal" id="fsUstAramaForm" role="search" autocomplete="off">
+            <div class="fs-arama-grup">
+              <input type="search" id="fsUstAramaInput" class="fs-arama-input" placeholder="Maç, oyuncu, ürün ara..." aria-label="Site içi arama">
+              <button class="fs-arama-btn" type="submit" aria-label="Ara"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+            <div class="fs-arama-sonuc-kutu" id="fsAramaSonucKutu" aria-live="polite"></div>
+          </form>
+
+          <a href="giris.html" class="fs-sepet-buton" id="fsUstSepetLink" aria-label="Sepetim">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="fs-sepet-sayac" id="fsSepetSayac">0</span>
+          </a>
+
+          <div class="fs-auth-butonlar" id="fsMisafirAlan">
+            <a href="giris.html" class="fs-giris-link-btn">Giriş Yap</a>
+            <a href="kayit.html" class="fs-kayit-link-btn">Kayıt Ol</a>
+          </div>
+
+          <a href="hesabim.html" class="fs-kullanici-btn d-none" id="fsProfilAlan">
+            <span class="fs-ust-avatar-ikon"><i class="fa-solid fa-user"></i></span>
+            <span id="fsUstKullaniciAd">Profilim</span>
+          </a>
+
+          <button class="fs-mobil-menu-btn d-lg-none" id="fsMobilBtn" aria-label="Menüyü Aç">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="fs-mobil-menu d-lg-none" id="fsMobilMenu">
+        <a href="index.html" class="fs-mobil-link">Ana Sayfa</a>
+        <a href="index.html#analiz-paneli" class="fs-mobil-link">CRS Analiz Paneli</a>
+        <a href="index.html#oyuncu-vitrin" class="fs-mobil-link">Scout Oyuncu Vitrini</a>
+        <a href="index.html#oyuncu-raporlari" class="fs-mobil-link">Oyuncu Raporları</a>
+        <a href="index.html#lig-tablosu" class="fs-mobil-link">Maç &amp; Lig Verileri</a>
+        <a href="mac-arsivi.html" class="fs-mobil-link">Maç Arşivi</a>
+        <a href="magaza.html" class="fs-mobil-link">Takım Mağazası</a>
+        <a href="giris.html" class="fs-mobil-link" id="fsMobilGirisLink">Giriş Yap</a>
+        <a href="kayit.html" class="fs-mobil-link" id="fsMobilKayitLink">Kayıt Ol</a>
+        <a href="hesabim.html" class="fs-mobil-link d-none" id="fsMobilProfilLink">Profilim &amp; Sepetim</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Alt Sayfa Başlık Alanı -->
+  <section class="fs-alt-banner" style="background-image: url('assets/img/hero-stadyum.jpg');">
+    <div class="fs-alt-banner-karartma"></div>
+    <div class="container position-relative text-center">
+      <span class="fs-giris-etiket"><span class="fs-canli-nokta"></span> 2026 SEZONU ANALİZ KAYITLARI</span>
+      <h1>Geçmiş Maç Özetleri &amp; Arşiv</h1>
+      <p>
+        Tamamlanan lig ve kupa karşılaşmalarının skorları, gol dakikaları,
+        xG verileri ve oynanan stadyum kayıtları.
+      </p>
+    </div>
+  </section>
+
+  <!-- Geçmiş Maç Özetleri -->
+  <section class="fs-koyu-bolum">
+    <div class="container">
+      <div class="fs-bolum-baslik-satir fs-gorunum-animasyon">
+        <div>
+          <h2 class="fs-bolum-baslik text-white">Tamamlanan Karşılaşmalar (10 - 13. Hafta)</h2>
+          <p class="fs-bolum-alt text-secondary">Ferhat Spor analiz ekibi tarafından raporlanan resmi maç kayıtları</p>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <input
+            type="search"
+            id="fsArsivAramaInput"
+            class="fs-arsiv-arama-input"
+            placeholder="Takım, oyuncu veya stadyum ara..."
+            aria-label="Arşivde maç ara"
+          >
+          <div class="fs-filtre-grup" role="group" aria-label="Turnuva Filtresi">
+            <button type="button" class="fs-filtre-btn fs-aktif" data-arsiv-filtre="tumu">Tümü</button>
+            <button type="button" class="fs-filtre-btn" data-arsiv-filtre="super-lig">Süper Lig</button>
+            <button type="button" class="fs-filtre-btn" data-arsiv-filtre="kupa">Türkiye Kupası</button>
+          </div>
+          <a href="index.html#lig-tablosu" class="fs-btn-ikincil py-2 px-3">
+            <i class="fa-solid fa-table me-1"></i> Puan Durumu
+          </a>
+        </div>
+      </div>
+
+      <div class="row g-4" id="fsArsivKartListesi">
+        <!-- Geçmiş Maç 1 -->
+        <div class="col-lg-6 fs-gorunum-animasyon" data-turnuva="super-lig" style="--fs-gecikme: 0.05s;">
+          <div class="fs-siradaki-mac h-100">
+            <div class="fs-mac-baslik d-flex justify-content-between align-items-center">
+              <h3>Süper Lig &bull; 13. Hafta</h3>
+              <span class="badge bg-dark">TAMAMLANDI</span>
+            </div>
+            <div class="fs-mac-govde">
+              <div class="fs-mac-karsilasma">
+                <div class="fs-mac-takim">
+                  <div class="fs-takim-daire">
+                    <img src="assets/img/logo-anadolugucu.png" alt="Anadolu Gücü Logosu">
+                  </div>
+                  <h4>Anadolu Gücü</h4>
+                </div>
+                <span class="fs-arsiv-skor">3 - 1</span>
+                <div class="fs-mac-takim">
+                  <div class="fs-takim-daire fs-daire-ikinci">
+                    <img src="assets/img/logo-karadenizsk.png" alt="Karadeniz SK Logosu">
+                  </div>
+                  <h4>Karadeniz SK</h4>
+                </div>
+              </div>
+
+              <div class="fs-mac-detay">
+                <p>10 Kasım 2026 &bull; 20:00</p>
+                <strong class="fs-stadyum-adi">
+                  <i class="fa-solid fa-location-dot me-1"></i> Eryaman Stadyumu, Ankara
+                </strong>
+              </div>
+
+              <div class="fs-arsiv-ozet">
+                <span><strong>Goller:</strong> Kerem (14'), Emre (42'), Barış (78') / Mert (61' P)</span>
+                <span><strong>Toplam xG:</strong> 2.48 - 1.12 &bull; <strong>Topla Oynama:</strong> %57 - %43</span>
+              </div>
+              <button type="button" class="fs-arsiv-detay-btn" data-arsiv-detay="mac-13">
+                <i class="fa-solid fa-chart-simple me-1"></i> Maç Analiz &amp; xG Detayını Aç
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Geçmiş Maç 2 -->
+        <div class="col-lg-6 fs-gorunum-animasyon" data-turnuva="super-lig" style="--fs-gecikme: 0.12s;">
+          <div class="fs-siradaki-mac h-100">
+            <div class="fs-mac-baslik d-flex justify-content-between align-items-center">
+              <h3>Süper Lig &bull; 12. Hafta</h3>
+              <span class="badge bg-dark">TAMAMLANDI</span>
+            </div>
+            <div class="fs-mac-govde">
+              <div class="fs-mac-karsilasma">
+                <div class="fs-mac-takim">
+                  <div class="fs-takim-daire">
+                    <img src="assets/img/logo-baskentsk.png" alt="Başkent SK Logosu">
+                  </div>
+                  <h4>Başkent SK</h4>
+                </div>
+                <span class="fs-arsiv-skor">2 - 2</span>
+                <div class="fs-mac-takim">
+                  <div class="fs-takim-daire fs-daire-ikinci">
+                    <img src="assets/img/logo-egeyıldızısk.png" alt="Ege Yıldızı Logosu">
+                  </div>
+                  <h4>Ege Yıldızı</h4>
+                </div>
+              </div>
+
+              <div class="fs-mac-detay">
+                <p>03 Kasım 2026 &bull; 19:00</p>
+                <strong class="fs-stadyum-adi">
+                  <i class="fa-solid fa-location-dot me-1"></i> Gürsel Aksel Stadyumu, İzmir
+                </strong>
+              </div>
+
+              <div class="fs-arsiv-ozet">
+                <span><strong>Goller:</strong> Burak (22', 68') / Caner (35'), Yusuf (84')</span>
+                <span><strong>Toplam xG:</strong> 1.85 - 1.91 &bull; <strong>Topla Oynama:</strong> %51 - %49</span>
+              </div>
+              <button type="button" class="fs-arsiv-detay-btn" data-arsiv-detay="mac-12">
+                <i class="fa-solid fa-chart-simple me-1"></i> Maç Analiz &amp; xG Detayını Aç
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Geçmiş Maç 3 -->
+        <div class="col-lg-6 fs-gorunum-animasyon" data-turnuva="super-lig" style="--fs-gecikme: 0.19s;">
+          <div class="fs-siradaki-mac h-100">
+            <div class="fs-mac-baslik d-flex justify-content-between align-items-center">
+              <h3>Süper Lig &bull; 11. Hafta</h3>
+              <span class="badge bg-dark">TAMAMLANDI</span>
+            </div>
+            <div class="fs-mac-govde">
+              <div class="fs-mac-karsilasma">
+                <div class="fs-mac-takim">
+                  <div class="fs-takim-daire">
+                    <img src="assets/img/logo-marmarafk.png" alt="Marmara FK Logosu">
+                  </div>
+                  <h4>Marmara FK</h4>
+                </div>
+                <span class="fs-arsiv-skor">1 - 0</span>
+                <div class="fs-mac-takim">
+                  <div class="fs-takim-daire fs-daire-ikinci">
+                    <img src="assets/img/logo-akdenizbirligi.png" alt="Akdeniz Birliği Logosu">
+                  </div>
+                  <h4>Akdeniz Birliği</h4>
+                </div>
+              </div>
+
+              <div class="fs-mac-detay">
+                <p>27 Ekim 2026 &bull; 20:00</p>
+                <strong class="fs-stadyum-adi">
+                  <i class="fa-solid fa-location-dot me-1"></i> Atatürk Olimpiyat Stadyumu, İstanbul
+                </strong>
+              </div>
+
+              <div class="fs-arsiv-ozet">
+                <span><strong>Goller:</strong> Hakan Çelik (53' - Asist: Oğuzhan)</span>
+                <span><strong>Toplam xG:</strong> 1.64 - 0.58 &bull; <strong>Topla Oynama:</strong> %62 - %38</span>
+              </div>
+              <button type="button" class="fs-arsiv-detay-btn" data-arsiv-detay="mac-11">
+                <i class="fa-solid fa-chart-simple me-1"></i> Maç Analiz &amp; xG Detayını Aç
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Geçmiş Maç 4 -->
+        <div class="col-lg-6 fs-gorunum-animasyon" data-turnuva="kupa" style="--fs-gecikme: 0.26s;">
+          <div class="fs-siradaki-mac h-100">
+            <div class="fs-mac-baslik d-flex justify-content-between align-items-center">
+              <h3>Türkiye Kupası &bull; 4. Tur</h3>
+              <span class="badge bg-dark">TAMAMLANDI</span>
+            </div>
+            <div class="fs-mac-govde">
+              <div class="fs-mac-karsilasma">
+                <div class="fs-mac-takim">
+                  <div class="fs-takim-daire">
+                    <img src="assets/img/logo-trakyaspor.png" alt="Trakya Spor Logosu">
+                  </div>
+                  <h4>Trakya Spor</h4>
+                </div>
+                <span class="fs-arsiv-skor">2 - 4</span>
+                <div class="fs-mac-takim">
+                  <div class="fs-takim-daire fs-daire-ikinci">
+                    <img src="assets/img/logo-anadolugucu.png" alt="Anadolu Gücü Logosu">
+                  </div>
+                  <h4>Anadolu Gücü</h4>
+                </div>
+              </div>
+
+              <div class="fs-mac-detay">
+                <p>20 Ekim 2026 &bull; 17:30</p>
+                <strong class="fs-stadyum-adi">
+                  <i class="fa-solid fa-location-dot me-1"></i> Çorlu Şehir Stadyumu, Tekirdağ
+                </strong>
+              </div>
+
+              <div class="fs-arsiv-ozet">
+                <span><strong>Goller:</strong> Emir (19'), Serkan (71') / Kerem (11', 49'), Arda (33', 88')</span>
+                <span><strong>Toplam xG:</strong> 1.30 - 3.05 &bull; <strong>Topla Oynama:</strong> %44 - %56</span>
+              </div>
+              <button type="button" class="fs-arsiv-detay-btn" data-arsiv-detay="mac-kupa">
+                <i class="fa-solid fa-chart-simple me-1"></i> Maç Analiz &amp; xG Detayını Aç
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Alt Bilgi -->
+  <footer class="fs-alt-bilgi">
+    <div class="container">
+      <div class="row g-4 fs-footer-linkler">
+        <div class="col-lg-4">
+          <a href="index.html" class="fs-marka-logo mb-3">
+            <img src="assets/img/logo-ferhatspor.png" alt="Ferhat Spor Logosu" class="fs-marka-resim">
+            FERHAT<span>SPOR</span>
+          </a>
+          <p class="fs-footer-aciklama">
+            Futbol maç analizleri, oyuncu performans raporları ve profesyonel takım ekipmanlarını
+            tek çatı altında sunan entegre spor teknolojileri platformu.
+          </p>
+        </div>
+
+        <div class="col-6 col-lg-2 offset-lg-1">
+          <h4>Analiz &amp; Veri</h4>
+          <ul>
+            <li><a href="index.html#analiz-paneli">CRS Paneli</a></li>
+            <li><a href="index.html#oyuncu-vitrin">Scout Vitrini</a></li>
+            <li><a href="mac-arsivi.html">Geçmiş Maç Arşivi</a></li>
+            <li><a href="index.html#lig-tablosu">Lig Puan Durumu</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h4>Mağaza</h4>
+          <ul>
+            <li><a href="magaza.html">Maç Topları</a></li>
+            <li><a href="magaza.html">GPS Yelekler</a></li>
+            <li><a href="magaza.html">Takım Formaları</a></li>
+            <li><a href="magaza.html">Kaleci Ekipmanı</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3">
+          <h4>Sosyal Medya</h4>
+          <div class="fs-sosyal-ikonlar">
+            <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="fs-telif-satir">
+        <p>&copy; 2026 Ferhat Spor. Tüm hakları saklıdır.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="fs-yukari-cik-btn" id="fsYukariCikBtn" aria-label="Yukarı Çık">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+  <div class="fs-toast-kapsayici" id="fsToastKapsayici" aria-live="polite"></div>
+
+  <!-- Arşiv Maç Analiz Detay Modalı -->
+  <div class="fs-modal-arka" id="fsArsivDetayModal" aria-hidden="true" role="dialog" aria-labelledby="fsArsivModalBaslik">
+    <div class="fs-modal-kutu" style="max-width: 660px;">
+      <div class="fs-modal-ust">
+        <div>
+          <span class="fs-modal-etiket" id="fsArsivModalEtiket">SÜPER LİG ANALİZ RAPORU</span>
+          <h3 id="fsArsivModalBaslik">Karşılaşma Detayı</h3>
+        </div>
+        <button type="button" class="fs-modal-kapat" id="fsArsivModalKapatBtn" aria-label="Kapat">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="fs-modal-govde">
+        <p class="small text-secondary mb-3"><i class="fa-solid fa-location-dot text-danger me-1"></i><span id="fsArsivModalStadyum"></span></p>
+        <div class="fs-mac-timeline mb-3" id="fsArsivModalTimeline"></div>
+        <div id="fsArsivModalBarlar"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/ui-components.js"></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profilim &amp; Sepetim | Ferhat Spor</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/enhancements.css">
+</head>
+<body class="fs-sayfa-govde" data-sayfa-koruma="giris-gerekli">
+
+  <div class="fs-yukleme-ekrani" id="fsYuklemeEkrani" aria-hidden="true">
+    <div class="fs-yukleme-ic">
+      <div class="fs-yukleme-arma-kutu">
+        <img src="assets/img/logo-ferhatspor.png" alt="Ferhat Spor Yükleniyor">
+      </div>
+      <div class="fs-yukleme-yazi">FERHAT<span>SPOR</span></div>
+      <div class="fs-yukleme-bar"></div>
+    </div>
+  </div>
+  <div class="fs-kaydirma-cubugu" id="fsKaydirmaCubugu" aria-hidden="true"></div>
+  <div class="fs-ozel-imlec" id="fsOzelImlec" aria-hidden="true">
+    <div class="fs-imlec-nisangah" id="fsImlecNisangah">
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="24" r="20" stroke="#ee1e46" stroke-width="1.5" stroke-dasharray="5 4" stroke-opacity="0.85"/>
+        <path d="M24 2V8M24 40V46M2 24H8M40 24H46" stroke="#36b9cc" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="fs-imlec-top-merkez" id="fsImlecMerkez"><i class="fa-solid fa-futbol"></i></div>
+  </div>
+
+  <!-- Üst Menü -->
+  <header class="fs-ust-menu" id="fsUstMenu">
+    <div class="container">
+      <div class="fs-menu-ic">
+        <a href="index.html" class="fs-marka-logo">
+          <img src="assets/img/logo-ferhatspor.png" alt="Ferhat Spor Logosu" class="fs-marka-resim">
+          FERHAT<span>SPOR</span>
+        </a>
+
+        <nav class="fs-navigasyon d-none d-lg-flex" aria-label="Ana Menü">
+          <a href="index.html" class="fs-nav-link">Ana Sayfa</a>
+          <a href="index.html#analiz-paneli" class="fs-nav-link">CRS Analiz</a>
+          <a href="index.html#oyuncu-vitrin" class="fs-nav-link">Scout Vitrini</a>
+          <a href="index.html#oyuncu-raporlari" class="fs-nav-link">Raporlar</a>
+          <a href="index.html#lig-tablosu" class="fs-nav-link">Lig Verileri</a>
+          <a href="mac-arsivi.html" class="fs-nav-link">Maç Arşivi</a>
+          <a href="magaza.html" class="fs-nav-link">Mağaza</a>
+        </nav>
+
+        <div class="fs-menu-sag">
+          <a href="#sepetim" class="fs-sepet-buton" id="fsUstSepetLink" aria-label="Sepetim">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="fs-sepet-sayac" id="fsSepetSayac">0</span>
+          </a>
+
+          <a href="hesabim.html" class="fs-kullanici-btn fs-aktif" id="fsProfilAlan">
+            <span class="fs-ust-avatar-ikon"><i class="fa-solid fa-user"></i></span>
+            <span id="fsUstKullaniciAd">Profilim</span>
+          </a>
+
+          <button class="fs-mobil-menu-btn d-lg-none" id="fsMobilBtn" aria-label="Menüyü Aç">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="fs-mobil-menu d-lg-none" id="fsMobilMenu">
+        <a href="index.html" class="fs-mobil-link">Ana Sayfa</a>
+        <a href="mac-arsivi.html" class="fs-mobil-link">Maç Arşivi</a>
+        <a href="magaza.html" class="fs-mobil-link">Takım Mağazası</a>
+        <a href="hesabim.html" class="fs-mobil-link" id="fsMobilProfilLink">Profilim &amp; Sepetim</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Profil & Görselli Sepetim -->
+  <section class="fs-hesap-bolum" id="sepetim">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4 fs-gorunum-animasyon">
+          <div class="fs-profil-kart">
+            <div class="fs-profil-ust">
+              <div class="fs-profil-avatar-kutu">
+                <i class="fa-solid fa-user"></i>
+              </div>
+              <span class="fs-profil-rozet">OTURUM AÇIK &bull; DOĞRULANMIŞ</span>
+              <h3 id="fsProfilAd">Kullanıcı Adı</h3>
+              <p id="fsProfilKulup">Ferhat Spor Platform Üyesi</p>
+            </div>
+
+            <div class="fs-profil-detaylar">
+              <div>
+                <span>E-posta Adresi</span>
+                <strong id="fsProfilEmail">ornek@ferhatspor.com</strong>
+              </div>
+              <div>
+                <span>CRS Müşteri Kodu</span>
+                <strong>FS-CRS-2026-042</strong>
+              </div>
+              <div>
+                <span>Teslimat Tercihi</span>
+                <strong>Hızlı Kargo &bull; Standart Sevkiyat</strong>
+              </div>
+            </div>
+
+            <button type="button" class="fs-cikis-yap-btn" id="fsCikisYapBtn">
+              <i class="fa-solid fa-right-from-bracket me-2"></i>Oturumu Kapat (Çıkış Yap)
+            </button>
+          </div>
+        </div>
+
+        <div class="col-lg-8 fs-gorunum-animasyon" style="--fs-gecikme: 0.1s;">
+          <div class="fs-profil-sepet-kart">
+            <div class="fs-profil-sepet-baslik">
+              <div>
+                <h3><i class="fa-solid fa-cart-shopping me-2"></i>Profil Sepetim</h3>
+                <p>Mağazadan eklediğiniz ürünlerin görselleri, adetleri ve toplam tutarı</p>
+              </div>
+              <a href="magaza.html" class="fs-magaza-don-btn">
+                <i class="fa-solid fa-plus me-1"></i> Mağazadan Ürün Ekle
+              </a>
+            </div>
+
+            <div id="fsProfilSepetListe" class="fs-profil-sepet-liste"></div>
+
+            <div class="fs-sepet-tutar-kutu">
+              <div class="fs-tutar-satir">
+                <span>Toplam Ürün Adedi</span>
+                <strong id="fsProfilSepetAdet">0 Adet</strong>
+              </div>
+              <div class="fs-tutar-satir">
+                <span>CRS Kulüp Sevkiyatı</span>
+                <strong class="text-success">Ücretsiz</strong>
+              </div>
+              <div class="fs-tutar-satir fs-genel-toplam-satir">
+                <span>Genel Toplam Tutar</span>
+                <strong id="fsProfilSepetToplam">0 TL</strong>
+              </div>
+
+              <button type="button" class="fs-siparis-tamamla-btn w-100 mt-3" id="fsSiparisOnayBtn">
+                <i class="fa-solid fa-check-circle me-2"></i>Sepeti Onayla ve CRS Siparişi Oluştur
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="fs-alt-bilgi">
+    <div class="container">
+      <div class="fs-telif-satir mt-0 pt-0 border-0">
+        <p>&copy; 2026 Ferhat Spor. Tüm hakları saklıdır.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="fs-toast-kapsayici" id="fsToastKapsayici" aria-live="polite"></div>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/ui-components.js"></script>
+</body>
+</html>
